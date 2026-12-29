@@ -58,6 +58,9 @@ import androidx.compose.ui.window.DialogProperties
 import com.korkoor.pardos.audio.GameAudio
 import com.korkoor.pardos.audio.Sfx
 import com.korkoor.pardos.data.local.EconomyManager
+import com.korkoor.pardos.data.local.GardenStore
+import com.korkoor.pardos.domain.garden.Garden
+import com.korkoor.pardos.domain.level.Guardians
 import com.korkoor.pardos.ui.art.ArtImage
 import com.korkoor.pardos.domain.expedition.ExKind
 import com.korkoor.pardos.domain.expedition.ExStatus
@@ -69,10 +72,6 @@ import com.korkoor.pardos.domain.logic.Direction
 private val Deep = Color(0xFF14102E)
 private val DeepSoft = Color(0xFF2C2356)
 private val Gilt = Color(0xFFF1C95A)
-
-/** Cara de cada guardián: uno de los animales ilustrados del juego, siempre el mismo para el mismo nombre. */
-private val GuardianFaces = listOf("OWL", "DRAGON", "WOLF", "BAT", "GHOST", "PHOENIX", "LION", "FOX", "RACCOON", "TIGER", "PUMPKIN", "ROBOT", "ALIEN", "BEAR", "TURTLE", "CAT")
-fun guardianArt(name: String): String = "animal." + GuardianFaces[name.hashCode().mod(GuardianFaces.size)]
 
 /** Sonidos de una jugada: el roce, el arpegio de las fusiones, las explosiones, el hielo y el final del tablero. */
 private fun playMove(dir: Direction, before: ExpeditionState, after: ExpeditionState) {
@@ -98,6 +97,9 @@ private class ExpeditionStore(context: Context) {
         get() = prefs.getInt("best", 0)
         set(v) = prefs.edit().putInt("best", v).apply()
 }
+
+private fun newRun(garden: GardenStore): ExpeditionState =
+    Garden.equip(Expedition.start(kotlin.random.Random.nextInt(1, 1_000_000)), garden.companion, garden.bond(garden.companion))
 
 /** Fuera de la composición: al girar el teléfono el menú cambia de diseño y la expedición debe seguir abierta. */
 private object ExpeditionUi { val open = mutableStateOf(false) }
@@ -143,7 +145,9 @@ private fun ExpeditionScreen(onClose: () -> Unit) {
     val haptic = LocalHapticFeedback.current
     val store = remember { ExpeditionStore(context) }
     val economy = remember { EconomyManager(context) }
-    var state by remember { mutableStateOf(store.load() ?: Expedition.start(kotlin.random.Random.nextInt(1, 1_000_000))) }
+    val garden = remember { GardenStore(context) }
+    var state by remember { mutableStateOf(store.load() ?: newRun(garden)) }
+    var rescued by remember { mutableStateOf<String?>(null) }
     var history by remember { mutableStateOf(emptyList<ExpeditionState>()) }
     BackHandler { onClose() }
 
@@ -166,13 +170,22 @@ private fun ExpeditionScreen(onClose: () -> Unit) {
             if (next.tiles.any { it.merged } || next.status != ExStatus.PLAYING) haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
             if (next.stage != state.stage || next.status != ExStatus.PLAYING) history = emptyList()
             playMove(dir, state, next)
+            if (next.status == ExStatus.CHOOSING) {
+                garden.addStageTogether()
+                rescued = if (state.isBoss && garden.recover(state.guardian)) state.guardian else null
+            }
             state = next
         }
     }
 
     BoxWithConstraints(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Deep, DeepSoft))).systemBarsPadding()) {
         val wide = maxWidth > maxHeight
-        val header: @Composable () -> Unit = { ExHeader(state, onClose) }
+        val header: @Composable () -> Unit = {
+            ExHeader(state, onClose)
+            if (state.isBoss) Guardians.tauntOf(state.guardian)?.let {
+                Text("${state.guardian}: «$it»", fontSize = 12.sp, color = Gilt, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 8.dp))
+            }
+        }
         val controls: @Composable () -> Unit = {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 ExButton("Deshacer (${state.undos})", state.undos > 0 && history.isNotEmpty() && state.status == ExStatus.PLAYING, Modifier.weight(1f)) {
@@ -209,6 +222,13 @@ private fun ExpeditionScreen(onClose: () -> Unit) {
 
         if (state.status == ExStatus.CHOOSING) Overlay {
             Text("¡Tablero ${state.stage} superado!", fontSize = 22.sp, fontWeight = FontWeight.Black, color = Color.White, textAlign = TextAlign.Center)
+            rescued?.let { name ->
+                Spacer(Modifier.height(8.dp))
+                ArtImage(Garden.guardianArt(name), Modifier.size(72.dp))
+                Text("$name vuelve a tu jardín", fontSize = 14.sp, fontWeight = FontWeight.Black, color = Gilt, textAlign = TextAlign.Center)
+                Text("«${Garden.thanksOf(name)}»", fontSize = 12.sp, color = Color.White.copy(alpha = 0.8f), textAlign = TextAlign.Center)
+                Spacer(Modifier.height(8.dp))
+            }
             Text("Elige una mejora", fontSize = 13.sp, color = Gilt)
             Spacer(Modifier.height(14.dp))
             state.choices.forEach { perk ->
@@ -235,7 +255,7 @@ private fun ExpeditionScreen(onClose: () -> Unit) {
             Spacer(Modifier.height(16.dp))
             ExButton("Otra expedición", true, Modifier.fillMaxWidth()) {
                 history = emptyList()
-                val fresh = Expedition.start(kotlin.random.Random.nextInt(1, 1_000_000))
+                val fresh = newRun(garden)
                 store.save(fresh)
                 state = fresh
             }
@@ -255,7 +275,7 @@ private fun ExHeader(s: ExpeditionState, onClose: () -> Unit) {
             Spacer(Modifier.width(12.dp))
             if (s.isBoss) {
                 Box(Modifier.size(48.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.12f)).border(1.5.dp, Gilt, CircleShape), contentAlignment = Alignment.Center) {
-                    ArtImage(guardianArt(s.guardian), Modifier.size(40.dp))
+                    ArtImage(Garden.guardianArt(s.guardian), Modifier.size(40.dp))
                 }
                 Spacer(Modifier.width(10.dp))
             }

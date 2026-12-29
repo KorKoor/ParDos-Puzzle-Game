@@ -94,6 +94,7 @@ fun RetentionSection(
                 (returning || (!showWhatsNew && !showPrimer && levelRewards.isEmpty() && unlockedSkins.isEmpty())),
             onChanged = onProfileChanged)
         com.korkoor.pardos.ui.expedition.ExpeditionCard(onChanged = onProfileChanged)
+        com.korkoor.pardos.ui.garden.GardenCard()
         TodayStrip(
             retention = retention,
             onChest = { dialog = HubDialog.CHEST },
