@@ -58,6 +58,8 @@ import com.korkoor.pardos.domain.arcade.ArcadeMode
 import com.korkoor.pardos.domain.arcade.ArcadeState
 import com.korkoor.pardos.domain.arcade.ArcadeStatus
 import com.korkoor.pardos.domain.arcade.BoardSpec
+import com.korkoor.pardos.domain.arcade.DailyProgress
+import com.korkoor.pardos.domain.arcade.DailyPuzzles
 import com.korkoor.pardos.domain.arcade.LevelCode
 import com.korkoor.pardos.domain.arcade.Puzzle
 import com.korkoor.pardos.domain.arcade.Shape
@@ -82,6 +84,7 @@ private sealed interface Page {
     data object Time : Page
     data object Relax : Page
     data object Puzzles : Page
+    data object Daily : Page
     data object Shapes : Page
     data class ShapePlay(val shape: Shape) : Page
     data object Editor : Page
@@ -147,6 +150,7 @@ private fun ArcadeRoot(onClose: () -> Unit) {
             Page.Time -> EndlessGame(ArcadeMode.TIME, BoardSpec(4), "Contrarreloj", "time", back)
             Page.Relax -> EndlessGame(ArcadeMode.RELAX, BoardSpec(4), "Relax", "relax", back)
             Page.Puzzles -> PuzzleGame(back)
+            Page.Daily -> DailyGame(back)
             Page.Shapes -> ShapeList(back) { page = Page.ShapePlay(it) }
             is Page.ShapePlay -> EndlessGame(ArcadeMode.SHAPE, p.shape.spec, p.shape.title, "shape_${p.shape.name}", back)
             Page.Editor -> Editor(back) { page = Page.Custom(it) }
@@ -202,6 +206,11 @@ private fun Hub(onBack: () -> Unit, go: (Page) -> Unit) {
     Sheet {
         Header("Modos", "Partidas cortas, sin tocar tu mapa", onBack)
         Spacer(Modifier.height(6.dp))
+        val daily = remember { DailyPuzzles.on(loadDaily(store), today()) }
+        Option(
+            "cozy.flame", "Acertijos del día",
+            if (daily.marks.length >= DailyPuzzles.COUNT) "Hechos por hoy · racha ${daily.streak}" else "Tres para todos, un intento cada uno · racha ${daily.streak}"
+        ) { go(Page.Daily) }
         Option("cozy.timer", "Contrarreloj", "60 segundos. Las fusiones grandes dan tiempo. Récord: ${store.getInt("time", 0)}") { go(Page.Time) }
         Option("cozy.bolt", "Un movimiento", "Acertijo ${store.getInt("puzzle", 1)}: un solo deslizamiento") { go(Page.Puzzles) }
         Option("prop.cherry_a", "Relax", "Sin reloj y sin perder. Solo juntar.") { go(Page.Relax) }
@@ -405,6 +414,93 @@ private fun PuzzleGame(onBack: () -> Unit) {
         },
         board = { side -> SpecialBoard(state.tiles, side, puzzle.spec.size, star = puzzle.cell, onSwipe = ::swipe) }
     )
+}
+
+private fun today(): Long {
+    val now = System.currentTimeMillis()
+    return (now + java.util.TimeZone.getDefault().getOffset(now)) / 86_400_000L
+}
+
+private fun loadDaily(store: android.content.SharedPreferences) = DailyProgress(
+    store.getLong("daily_day", 0), store.getString("daily_marks", "") ?: "",
+    store.getInt("daily_streak", 0), store.getLong("daily_last", 0)
+)
+
+@Composable
+private fun DailyGame(onBack: () -> Unit) {
+    val context = LocalContext.current
+    val store = remember { prefs(context) }
+    val day = remember { today() }
+    var progress by remember { mutableStateOf(DailyPuzzles.on(loadDaily(store), day)) }
+    var index by remember { mutableIntStateOf(progress.marks.length.coerceAtMost(DailyPuzzles.COUNT - 1)) }
+    val done = progress.marks.length >= DailyPuzzles.COUNT
+    val puzzle = remember(index) { DailyPuzzles.puzzle(day, index) }
+    var state by remember(index) { mutableStateOf(Arcade.start(ArcadeMode.PUZZLE, puzzle.spec, index)) }
+    var earned by remember { mutableIntStateOf(0) }
+    val answered = state.status != ArcadeStatus.PLAYING
+
+    fun swipe(dir: Direction) {
+        if (done || answered) return
+        val next = Arcade.solve(puzzle, state, dir)
+        if (next === state) return
+        playSounds(dir, state, next)
+        // Se guarda en el momento: salir no regala otro intento
+        val (updated, coins) = DailyPuzzles.record(progress, day, next.status == ArcadeStatus.WON)
+        store.edit().putLong("daily_day", updated.day).putString("daily_marks", updated.marks)
+            .putInt("daily_streak", updated.streak).putLong("daily_last", updated.lastDone).apply()
+        if (coins > 0) EconomyManager(context).addCoins(coins)
+        earned += coins
+        progress = updated
+        state = next
+    }
+
+    Box(Modifier.fillMaxSize()) {
+        GameLayout(
+            header = { Header("Acertijos del día", "Forma un ${puzzle.value} en la estrella", onBack) },
+            footer = {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
+                    repeat(DailyPuzzles.COUNT) { i ->
+                        val mark = progress.marks.getOrNull(i)
+                        Box(
+                            Modifier.padding(4.dp).size(16.dp).clip(CircleShape)
+                                .background(if (mark == '1') Color(0xFF6FD39A) else if (mark == '0') Color(0xFFE06A6A) else Color.White.copy(alpha = 0.2f))
+                        )
+                    }
+                }
+                Spacer(Modifier.height(8.dp))
+                when {
+                    answered && !done -> {
+                        Text(
+                            if (state.status == ArcadeStatus.WON) "¡Exacto!" else "Ahí no era.",
+                            fontSize = 16.sp, fontWeight = FontWeight.Black, color = Gilt, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth()
+                        )
+                        Spacer(Modifier.height(8.dp))
+                        ExButton("Siguiente acertijo", true, Modifier.fillMaxWidth()) { index++ }
+                    }
+                    else -> Text(
+                        "Un solo intento. Piensa antes de deslizar.",
+                        fontSize = 12.sp, color = Color.White.copy(alpha = 0.6f), textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth()
+                    )
+                }
+            },
+            board = { side -> SpecialBoard(state.tiles, side, puzzle.spec.size, star = puzzle.cell, onSwipe = ::swipe) }
+        )
+        if (done) Overlay {
+            val hits = progress.marks.count { it == '1' }
+            Text("$hits de ${DailyPuzzles.COUNT} acertados", fontSize = 22.sp, fontWeight = FontWeight.Black, color = Color.White, textAlign = TextAlign.Center)
+            Text("Racha de ${progress.streak} días", fontSize = 14.sp, color = Gilt)
+            if (earned > 0) Text("+$earned monedas", fontSize = 15.sp, color = Color.White, fontWeight = FontWeight.Bold)
+            Text("Mañana hay tres nuevos.", fontSize = 12.sp, color = Color.White.copy(alpha = 0.7f))
+            Spacer(Modifier.height(16.dp))
+            ExButton("Compartir", true, Modifier.fillMaxWidth()) {
+                val text = DailyPuzzles.share(progress).split("\n").joinToString("\n") { com.korkoor.pardos.i18n.tr(it) } + "\n" + ShareText.STORE_URL
+                val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
+                context.startActivity(Intent.createChooser(send, com.korkoor.pardos.i18n.tr("Compartir")))
+            }
+            Spacer(Modifier.height(8.dp))
+            ExButton("Volver", true, Modifier.fillMaxWidth(), onClick = onBack)
+        }
+    }
 }
 
 // ---------------------------------------------------------------- editor

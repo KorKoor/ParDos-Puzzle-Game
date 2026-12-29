@@ -106,16 +106,18 @@ fun SpecialBoard(
                 }
             }
         }
-        star?.let {
-            Box(at(it).border(3.dp, Gilt, RoundedCornerShape(16.dp)), contentAlignment = Alignment.Center) {
-                ArtImage("cozy.star", Modifier.size(cell * 0.55f))
-            }
-        }
         tiles.sortedBy { it.id }.forEach { tile ->
             key(tile.id) {
                 val px by animateDpAsState(gap + (cell + gap) * tile.col, spring(stiffness = 900f), label = "x")
                 val py by animateDpAsState(gap + (cell + gap) * tile.row, spring(stiffness = 900f), label = "y")
                 SpecialTile(tile, cell, Modifier.offset(px, py), fog)
+            }
+        }
+        // La meta va por encima de las fichas: casi siempre empieza ocupada
+        star?.let { index ->
+            val taken = tiles.any { it.row * size + it.col == index }
+            Box(at(index).border(4.dp, Gilt, RoundedCornerShape(22)), contentAlignment = if (taken) Alignment.TopEnd else Alignment.Center) {
+                ArtImage("cozy.star", Modifier.size(cell * if (taken) 0.38f else 0.55f))
             }
         }
     }

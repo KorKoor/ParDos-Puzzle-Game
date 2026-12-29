@@ -134,11 +134,11 @@ object Arcade {
      * El acertijo del nivel [level] (1, 2, 3…): siempre el mismo para el mismo nivel y con una sola dirección correcta.
      * Cuanto más alto, más fichas y aparecen las especiales.
      */
-    fun puzzle(level: Int): Puzzle {
+    fun puzzle(level: Int, seed: Int = level): Puzzle {
         val size = if (level < 12) 4 else 5
         var attempt = 0
         while (true) {
-            val r = Random(level * 7919 + attempt++)
+            val r = Random(seed * 7919 + attempt++)
             val count = (6 + level / 3).coerceAtMost(size * size - 6)
             val top = 2 + (level / 6).coerceAtMost(3)          // potencias posibles: 2..2^top
             val cells = (0 until size * size).shuffled(r).take(count)

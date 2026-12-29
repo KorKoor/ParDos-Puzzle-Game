@@ -120,7 +120,7 @@ Incluye todo lo de la 4.0: si la 4.0 aún no está publicada, puedes subir solo 
 
 **Notas (español)**
 ```
-• Cinco modos: contrarreloj, un movimiento, relax, tableros con forma y editor
+• Acertijos del día, contrarreloj, relax, tableros con forma y editor
 • Crea niveles y compártelos con un código
 • Fichas imán, cadena, fantasma, roca y portales
 • Jefes con más tipos de ataque
@@ -129,7 +129,7 @@ Incluye todo lo de la 4.0: si la 4.0 aún no está publicada, puedes subir solo 
 
 **Notes (English)**
 ```
-• Five modes: time attack, one move, relax, shaped boards and editor
+• Daily puzzles, time attack, relax, shaped boards and editor
 • Build levels and share them with a code
 • Magnet, chain, ghost, rock and portal tiles
 • Bosses with new kinds of attacks
@@ -138,7 +138,7 @@ Incluye todo lo de la 4.0: si la 4.0 aún no está publicada, puedes subir solo 
 
 **Notas (português)**
 ```
-• Cinco modos: contra o relógio, um movimento, relax, formas e editor
+• Enigmas do dia, contra o relógio, relax, formas e editor
 • Crie níveis e compartilhe com um código
 • Peças ímã, corrente, fantasma, rocha e portais
 • Chefes com novos tipos de ataque

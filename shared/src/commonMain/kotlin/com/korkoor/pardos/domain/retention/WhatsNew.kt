@@ -13,7 +13,7 @@ object WhatsNew {
     const val MAX_ITEMS = 5
 
     val items: List<WhatsNewItem> = listOf(
-        WhatsNewItem("league", "Cinco modos nuevos", "Contrarreloj, un movimiento, relax y tableros con forma."),
+        WhatsNewItem("league", "Cinco modos nuevos", "Acertijos del día, contrarreloj, relax y tableros con forma."),
         WhatsNewItem("map", "Crea tus niveles", "Dibuja un tablero y compártelo con un código."),
         WhatsNewItem("chest", "Fichas nuevas", "Imán, cadena, fantasma, roca y portales en la Expedición."),
         WhatsNewItem("duel", "Jefes con más trucos", "Encadenan, revuelven, debilitan y tapan los números."),
