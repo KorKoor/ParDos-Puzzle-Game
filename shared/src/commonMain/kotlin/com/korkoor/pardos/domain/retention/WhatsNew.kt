@@ -9,15 +9,15 @@ data class WhatsNewItem(val icon: String, val title: String, val body: String)
  */
 object WhatsNew {
     /** Código de versión a partir del cual existen estas novedades. */
-    const val SINCE_VERSION = 16
+    const val SINCE_VERSION = 24
     const val MAX_ITEMS = 5
 
     val items: List<WhatsNewItem> = listOf(
-        WhatsNewItem("map", "Un mapa con mundos", "12 capítulos con su propio cielo, paisaje y monumento. Tu avatar marca dónde vas."),
-        WhatsNewItem("duel", "Retos a distancia", "Juega 60 s, comparte tu código y tus amigos juegan el mismo tablero. Sin cuentas ni esperas."),
-        WhatsNewItem("chest", "Cofres, avatares y banners", "Cofres dibujados, animalitos para tu perfil y banners. Cómpralos con monedas o gánalos en el pase."),
-        WhatsNewItem("league", "Ligas y fiestas", "Sube de Bronce a Diamante cada semana y consigue skins exclusivas en Halloween, Navidad y más."),
-        WhatsNewItem("settings", "Más control", "Nuevos ajustes de sonido, vibración y avisos. Ahora puedes silenciar solo lo que quieras.")
+        WhatsNewItem("league", "¡Feliz año nuevo!", "Fuegos artificiales, confeti y la app vestida de medianoche y oro hasta el 10 de enero."),
+        WhatsNewItem("duel", "Las 12 campanadas", "Doce retos como las doce uvas. Complétalos y llévate la skin Nochevieja."),
+        WhatsNewItem("chest", "Tu regalo de regreso", "Monedas del año, gemas y un cofre épico te esperan en el menú."),
+        WhatsNewItem("map", "Tu año en ParDos", "Mira tus números del año y compártelos con quien quieras retar."),
+        WhatsNewItem("settings", "Más jefes y secretos", "Jefe de la semana, retos bonus, Frenesí, Calma y un bestiario por completar.")
     ).also { check(it.size <= MAX_ITEMS) }
 
     /**

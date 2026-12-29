@@ -11,6 +11,9 @@ import com.korkoor.pardos.domain.retention.SeasonalCopy
 object Season {
     val halloween: Boolean by lazy { SeasonalCopy.isHalloweenWindow(LocalDay.today()) }
 
+    /** Año nuevo (29 dic – 10 ene): la app se viste de medianoche y oro. */
+    val newYear: Boolean by lazy { com.korkoor.pardos.domain.events.NewYear.isWindow(LocalDay.today()) }
+
     /** Elige entre el texto normal y el de temporada. */
     fun text(normal: String, spooky: String): String = if (halloween) spooky else normal
 }

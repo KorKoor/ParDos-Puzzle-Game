@@ -57,7 +57,7 @@ class EventAndHiddenSkinsTest {
         }
         EventCalendar.seasonal.forEach { assertNotNull(EventSkins.dateRange(it.type)) }
         assertEquals("25–31 oct", EventSkins.dateRange(EventType.HALLOWEEN))
-        assertEquals("31 dic – 2 ene", EventSkins.dateRange(EventType.NEW_YEAR))
+        assertEquals("29 dic – 10 ene", EventSkins.dateRange(EventType.NEW_YEAR))
     }
 
     @Test fun mexicanIndependenceAndSpringAreInTheCalendar() {

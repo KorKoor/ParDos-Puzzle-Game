@@ -45,17 +45,17 @@ import androidx.compose.ui.unit.sp
 // ---- Paleta de identidad (los colores del juego) ----
 // En Noche de brujas (ver `Season`) la paleta se viste de Halloween: tinta de berenjena, acción en naranja calabaza,
 // la "energía" en morado y los fondos con un tinte lila. El resto del año son los colores de siempre.
-val Navy: Color get() = if (Season.halloween) Color(0xFF33204D) else Color(0xFF3D405B)   // texto principal / oscuros
-val Sage: Color get() = if (Season.halloween) Color(0xFFE8772E) else Color(0xFF6B9E86)   // acción principal
-val SageLight: Color get() = if (Season.halloween) Color(0xFFF59A57) else Color(0xFF7FB69C)
-val SageDark: Color get() = if (Season.halloween) Color(0xFFC85F1B) else Color(0xFF5A8C74)
-val Terracotta: Color get() = if (Season.halloween) Color(0xFF9B4FC9) else Color(0xFFE07A5F)  // energía: racha, tiempo
+val Navy: Color get() = if (Season.newYear) Color(0xFF1F2547) else if (Season.halloween) Color(0xFF33204D) else Color(0xFF3D405B)   // texto principal / oscuros
+val Sage: Color get() = if (Season.newYear) Color(0xFF3B4A8F) else if (Season.halloween) Color(0xFFE8772E) else Color(0xFF6B9E86)   // acción principal
+val SageLight: Color get() = if (Season.newYear) Color(0xFF5C6CB5) else if (Season.halloween) Color(0xFFF59A57) else Color(0xFF7FB69C)
+val SageDark: Color get() = if (Season.newYear) Color(0xFF2A3670) else if (Season.halloween) Color(0xFFC85F1B) else Color(0xFF5A8C74)
+val Terracotta: Color get() = if (Season.newYear) Color(0xFFC9901E) else if (Season.halloween) Color(0xFF9B4FC9) else Color(0xFFE07A5F)  // energía: racha, tiempo
 val Gold = Color(0xFFE0A93B)          // monedas, estrellas, premios
 val Sand = Color(0xFFF2CC8F)
 val GemBlue = Color(0xFF4E8FA6)       // gemas, información
 val Violet = Color(0xFF6C63FF)        // logros, premium
-val Cream: Color get() = if (Season.halloween) Color(0xFFFFF7EE) else Color(0xFFFFFBF5)   // superficies cálidas
-val Paper: Color get() = if (Season.halloween) Color(0xFFEFE6F6) else Color(0xFFF3EFE6)   // fondo base
+val Cream: Color get() = if (Season.newYear) Color(0xFFFFFCF4) else if (Season.halloween) Color(0xFFFFF7EE) else Color(0xFFFFFBF5)   // superficies cálidas
+val Paper: Color get() = if (Season.newYear) Color(0xFFF5EFDD) else if (Season.halloween) Color(0xFFEFE6F6) else Color(0xFFF3EFE6)   // fondo base
 
 /** Texto secundario/terciario derivados de [Navy]. */
 val InkSecondary: Color get() = Navy.copy(alpha = 0.60f)

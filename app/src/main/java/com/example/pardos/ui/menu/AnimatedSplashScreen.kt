@@ -42,7 +42,14 @@ fun AnimatedSplashScreen(onAnimationFinished: () -> Unit) {
     val halloween = remember {
         com.korkoor.pardos.domain.retention.SeasonalCopy.isHalloweenWindow(com.korkoor.pardos.data.local.LocalDay.today())
     }
-    if (halloween) HalloweenSplash(onAnimationFinished) else ClassicSplash(onAnimationFinished)
+    if (halloween) HalloweenSplash(onAnimationFinished)
+    else if (com.korkoor.pardos.ui.design.Season.newYear) {
+        // El inicio de siempre (mismo título), con fuegos artificiales y confeti por encima
+        androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.fillMaxSize()) {
+            ClassicSplash(onAnimationFinished)
+            com.korkoor.pardos.ui.newyear.FireworksOverlay(androidx.compose.ui.Modifier.fillMaxSize(), bursts = 5)
+        }
+    } else ClassicSplash(onAnimationFinished)
 }
 
 /** Ficha de juguete que flota alrededor del logo durante el inicio. */

@@ -65,3 +65,25 @@ ParDos 3.0
 - [ ] Notas de la versión pegadas (arriba) y prioridad de actualización elegida
 - [ ] Publicar el proyecto de Play Games con los logros (`tools/pgs/out/logros.zip`)
 - [ ] Despliegue gradual: 10 % → 50 % → 100 % mirando fallos en Android vitals
+
+## Versión 3.1 (24) — Año Nuevo
+
+Archivo: `app/release/ParDos-3.1-24.aab` (firmado con la clave que Play tiene registrada). Súbelo cuanto antes: la fiesta va del 29 de diciembre al 10 de enero.
+
+**Notas (español)**
+```
+¡Las 12 Campanadas! Año nuevo en ParDos
+• Fuegos artificiales y la app vestida de medianoche y oro
+• 12 retos como las doce uvas y la skin Nochevieja
+• Regalo de año nuevo al volver
+• Cuenta atrás y resumen de tu año para compartir
+```
+
+**Notes (English)**
+```
+The 12 Bells! New Year in ParDos
+• Fireworks and a midnight-and-gold look
+• 12 challenges, like the twelve grapes, plus a New Year skin
+• A welcome-back New Year gift
+• Countdown and a shareable recap of your year
+```

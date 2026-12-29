@@ -42,7 +42,7 @@ object EventCalendar {
         SeasonalEventDef(EventType.HALLOWEEN, 10, 25, 10, 31),
         SeasonalEventDef(EventType.DAY_OF_THE_DEAD, 11, 1, 11, 2),
         SeasonalEventDef(EventType.CHRISTMAS, 12, 18, 12, 26),
-        SeasonalEventDef(EventType.NEW_YEAR, 12, 31, 1, 2),
+        SeasonalEventDef(EventType.NEW_YEAR, 12, 29, 1, 10),
         SeasonalEventDef(EventType.VALENTINE, 2, 12, 2, 14),
         SeasonalEventDef(EventType.SPRING, 3, 20, 4, 3),
         SeasonalEventDef(EventType.SUMMER, 6, 21, 7, 5),

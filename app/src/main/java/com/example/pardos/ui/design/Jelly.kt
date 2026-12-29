@@ -1,5 +1,7 @@
 package com.korkoor.pardos.ui.design
 
+import com.korkoor.pardos.ui.newyear.drawConfetti
+import com.korkoor.pardos.ui.newyear.drawFireworks
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
@@ -198,6 +200,10 @@ fun Modifier.pardosBackdrop(base: Brush = ScreenBackground): Modifier = composed
                 val by = h * ((s[5] + 0.04f * cos((t / 25f + s[0]) * tau)) % 1f)
                 val br = (18f + s[1] * 22f) * density
                 drawCircle(Brush.radialGradient(listOf(Color.White.copy(alpha = 0.40f), Color.Transparent), Offset(bx, by), br), br, Offset(bx, by))
+            }
+            if (Season.newYear) {
+                drawFireworks(t, bursts = 3, alpha = 0.45f)
+                drawConfetti(t, pieces = 18, alpha = 0.55f)
             }
             if (halloween) {
                 // sprites que suben despacio (calabazas, fantasmas, murciélagos...), con su balanceo y desvanecido

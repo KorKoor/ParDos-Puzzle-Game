@@ -21,14 +21,14 @@ class EventCalendarTest {
 
     @Test fun weekendGivesDoubleCoinsOnlyOnSatSun() {
         // Elegimos un lunes que NO sea de semana festival para aislar el efecto
-        val m = (0..200).map { monday + it * 7 }.first { !EventCalendar.isFestivalWeek(it) }
+        val m = (0..200).map { monday + it * 7 }.first { w -> !EventCalendar.isFestivalWeek(w) && (0..6).all { d -> EventCalendar.seasonalOn(w + d).isEmpty() } }
         assertEquals(1.0, EventCalendar.coinMultiplier(m + 4)) // viernes
         assertEquals(2.0, EventCalendar.coinMultiplier(m + 5)) // sábado
         assertEquals(2.0, EventCalendar.coinMultiplier(m + 6)) // domingo
     }
 
     @Test fun xpWednesdayOnlyOnWednesday() {
-        val m = (0..200).map { monday + it * 7 }.first { !EventCalendar.isFestivalWeek(it) }
+        val m = (0..200).map { monday + it * 7 }.first { w -> !EventCalendar.isFestivalWeek(w) && (0..6).all { d -> EventCalendar.seasonalOn(w + d).isEmpty() } }
         assertEquals(1.0, EventCalendar.xpMultiplier(m + 1))
         assertEquals(2.0, EventCalendar.xpMultiplier(m + 2))
         assertEquals(1.0, EventCalendar.xpMultiplier(m + 3))
@@ -53,7 +53,7 @@ class EventCalendarTest {
     }
 
     @Test fun daysLeftCountsDownToZero() {
-        val m = (0..200).map { monday + it * 7 }.first { !EventCalendar.isFestivalWeek(it) }
+        val m = (0..200).map { monday + it * 7 }.first { w -> !EventCalendar.isFestivalWeek(w) && (0..6).all { d -> EventCalendar.seasonalOn(w + d).isEmpty() } }
         val saturday = EventCalendar.activeOn(m + 5).single()
         assertEquals(1, saturday.daysLeft(m + 5))
         assertEquals(0, saturday.daysLeft(m + 6))
@@ -79,11 +79,11 @@ class EventCalendarTest {
 
     @Test fun newYearCrossesTheYearBoundary() {
         fun on(y: Int, m: Int, d: Int) = EventCalendar.activeOn(Civil.toEpochDay(y, m, d)).map { it.type }
-        assertTrue(EventType.NEW_YEAR !in on(2026, 12, 30))
-        assertTrue(EventType.NEW_YEAR in on(2026, 12, 31))
+        assertTrue(EventType.NEW_YEAR !in on(2026, 12, 28))
+        assertTrue(EventType.NEW_YEAR in on(2026, 12, 29))
         assertTrue(EventType.NEW_YEAR in on(2027, 1, 1))
         assertTrue(EventType.NEW_YEAR in on(2027, 1, 2))
-        assertTrue(EventType.NEW_YEAR !in on(2027, 1, 3))
+        assertTrue(EventType.NEW_YEAR !in on(2027, 1, 11))
     }
 
     @Test fun seasonalEventKnowsItsLastDay() {

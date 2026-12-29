@@ -5,16 +5,12 @@ struct BoardView: View {
     @EnvironmentObject var model: AppModel
     let snap: BoardSnap
     let hint: GuideHint?
-    @State private var drag: CGSize = .zero
 
     var body: some View {
         GeometryReader { geo in
             let side = min(geo.size.width, geo.size.height)
             BoardCanvas(snap: snap, hint: hint, side: side, style: model.boardStyle, selecting: model.selectMode != nil, fx: model.state?.equippedFx ?? "classic", picked: model.firstPick, onTap: { id in model.tapTile(id) })
                 .frame(width: side, height: side)
-                .offset(x: drag.width, y: drag.height)
-                .rotation3DEffect(.degrees(Double(-drag.height) * 0.55), axis: (x: 1, y: 0, z: 0), perspective: 0.7)
-                .rotation3DEffect(.degrees(Double(drag.width) * 0.55), axis: (x: 0, y: 1, z: 0), perspective: 0.7)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .contentShape(Rectangle())
                 .accessibilityElement(children: .ignore)
@@ -26,18 +22,8 @@ struct BoardView: View {
                 .accessibilityAction(named: "Deslizar a la derecha") { model.swipe(3) }
                 // El gesto del juego debe ganar al desplazamiento vertical de la pantalla.
                 .highPriorityGesture(
-                    DragGesture(minimumDistance: 6)
-                        .onChanged { value in
-                            let cap: CGFloat = 14
-                            let w = max(-cap, min(cap, value.translation.width * 0.25))
-                            let h = max(-cap, min(cap, value.translation.height * 0.25))
-                            drag = CGSize(width: w, height: h)
-                        }
-                        .onEnded { value in
-                            withAnimation(.spring(response: 0.38, dampingFraction: 0.5)) { drag = .zero }
-                            let t = value.translation
-                            if max(abs(t.width), abs(t.height)) >= 18 { handleSwipe(t) }
-                        }
+                    DragGesture(minimumDistance: 18)
+                        .onEnded { value in handleSwipe(value.translation) }
                 )
         }
         .aspectRatio(1, contentMode: .fit)
@@ -61,7 +47,6 @@ struct BoardCanvas: View {
     var fx: String = "classic"
     var picked: String? = nil
     var onTap: (String) -> Void = { _ in }
-    @State private var kick = false
 
     /// Brillo alrededor del tablero que crece con las jugadas seguidas que fusionan (llena a las 20).
     private var aura: Double { min(1.0, Double(snap.flowStreak) / 20.0) * 0.85 }
@@ -85,13 +70,6 @@ struct BoardCanvas: View {
             guide
         }
         .frame(width: side, height: side)
-        .scaleEffect(kick ? 1.014 : 1)
-        .onChange(of: snap.moves) { _ in
-            kick = true
-            DispatchQueue.main.async {
-                withAnimation(.spring(response: 0.28, dampingFraction: 0.45)) { kick = false }
-            }
-        }
     }
 
     /// La bandeja del tablero: hundida, con luz arriba y sombra interior, y un filete dorado muy fino.
@@ -241,7 +219,7 @@ struct TileView: View {
         .frame(width: size, height: size)
         .shadow(color: Color.black.opacity(style.finish == "FLAT" ? 0 : 0.12), radius: 0, x: 0, y: 3)
         .shadow(color: fillColor.opacity(tile.v >= 512 ? 0.65 : (tile.v >= 128 ? 0.4 : 0)), radius: tile.v >= 512 ? 14 : 9, x: 0, y: 0)
-        .scaleEffect(pop * breathe)
+        .scaleEffect(pop)
         .overlay(
             RoundedRectangle(cornerRadius: corner, style: .continuous)
                 .stroke(Color.white.opacity(Double(1 - ring) * 0.85), lineWidth: 3)

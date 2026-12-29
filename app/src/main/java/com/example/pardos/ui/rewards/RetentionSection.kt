@@ -87,6 +87,7 @@ fun RetentionSection(
     }
 
     Column(modifier = modifier) {
+        com.korkoor.pardos.ui.newyear.NewYearCard(allowGift = !suppress && !showWhatsNew && checkIn?.comeback == null, onChanged = onProfileChanged)
         TodayStrip(
             retention = retention,
             onChest = { dialog = HubDialog.CHEST },

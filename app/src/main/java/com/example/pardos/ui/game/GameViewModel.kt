@@ -1531,6 +1531,11 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             lastGameBonus = retention.onGameFinished(won = true, dailyChallenge = isDaily)
             logLevelEnd(true)
             retention.onStars(_boardState.value.starsEarned)
+            // Año nuevo: esta victoria cuenta para las 12 campanadas (fuera de la temporada no hace nada)
+            com.korkoor.pardos.data.local.NewYearStore(getApplication()).onWin(
+                stars = _boardState.value.starsEarned, merges = _boardState.value.goalStats.merges,
+                maxTile = _boardState.value.tiles.maxOfOrNull { it.value } ?: 0, daily = isDaily, boss = activeSpec?.isBoss == true
+            )
             if (isDaily) {
                 retention.onDailyChallengeCompleted()
                 com.korkoor.pardos.data.local.PrestigeManager(getApplication()).onDailyDone()

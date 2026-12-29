@@ -9,10 +9,10 @@ import kotlin.test.assertTrue
 class WhatsNewTest {
     @Test fun veteranUpdatingSeesItOnce() {
         assertTrue(WhatsNew.shouldShow(lastSeenVersion = 0, currentVersion = WhatsNew.SINCE_VERSION, isFreshInstall = false))
-        assertTrue(WhatsNew.shouldShow(lastSeenVersion = 15, currentVersion = 17, isFreshInstall = false))
+        assertTrue(WhatsNew.shouldShow(lastSeenVersion = WhatsNew.SINCE_VERSION - 1, currentVersion = WhatsNew.SINCE_VERSION + 1, isFreshInstall = false))
         // ya lo vio
         assertFalse(WhatsNew.shouldShow(lastSeenVersion = WhatsNew.SINCE_VERSION, currentVersion = WhatsNew.SINCE_VERSION, isFreshInstall = false))
-        assertFalse(WhatsNew.shouldShow(lastSeenVersion = 20, currentVersion = 21, isFreshInstall = false))
+        assertFalse(WhatsNew.shouldShow(lastSeenVersion = WhatsNew.SINCE_VERSION, currentVersion = WhatsNew.SINCE_VERSION + 1, isFreshInstall = false))
     }
 
     @Test fun newPlayersAndOldBuildsNeverSeeIt() {

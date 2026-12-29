@@ -142,6 +142,10 @@ fun LevelSummaryOverlay(
         if (stars > 0) {
             VictoryConfetti()
         }
+        // Año nuevo: cada victoria se celebra con fuegos artificiales
+        if (stars > 0 && com.korkoor.pardos.ui.design.Season.newYear) {
+            com.korkoor.pardos.ui.newyear.FireworksOverlay(Modifier.fillMaxSize(), bursts = 4, confetti = false)
+        }
 
         JellySurface(
             modifier = Modifier
