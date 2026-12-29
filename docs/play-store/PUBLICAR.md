@@ -87,3 +87,28 @@ The 12 Bells! New Year in ParDos
 • A welcome-back New Year gift
 • Countdown and a shareable recap of your year
 ```
+
+## Versión 4.0 (25) — El Jardín y los Guardianes (incluye Año Nuevo)
+
+Archivo: `app/release/ParDos-4.0-25.aab` (firmado con la clave que Play tiene registrada). **Sustituye a la 3.1**: sube solo esta.
+Conviene subirla antes del 10 de enero para aprovechar la fiesta de Año Nuevo.
+
+**Notas (español)**
+```
+¡La actualización más grande de ParDos!
+• Año Nuevo: 12 campanadas, fuegos artificiales y regalo de regreso
+• Expedición: comodines, bombas, hielo y una mejora tras cada tablero
+• El Jardín y los Guardianes: historia, tu propio jardín y compañeros
+• El Panteón: 60 jefes en 12 salas
+• Álbum ilustrado, sonidos nuevos y widget de racha
+```
+
+**Notes (English)**
+```
+Our biggest ParDos update yet!
+• New Year: 12 chimes, fireworks and a welcome-back gift
+• Expedition: wild, bomb and ice tiles, pick a perk after every board
+• The Garden and the Guardians: a story, your own garden and companions
+• The Pantheon: 60 bosses across 12 halls
+• Illustrated album, new sounds and a streak widget
+```
