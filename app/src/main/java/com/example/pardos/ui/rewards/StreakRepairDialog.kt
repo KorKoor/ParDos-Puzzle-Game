@@ -45,7 +45,8 @@ fun StreakRepairDialog(lostStreak: Int, onDone: () -> Unit) {
         }
         if (adAvailable) {
             Spacer(Modifier.height(8.dp))
-            val vip = com.korkoor.pardos.data.local.EconomyManager(androidx.compose.ui.platform.LocalContext.current).isVip.value
+            val vipContext = androidx.compose.ui.platform.LocalContext.current
+            val vip = androidx.compose.runtime.remember { com.korkoor.pardos.data.local.EconomyManager(vipContext).isVip.value }
             DialogButton(if (vip) "Recuperar gratis (VIP)" else "Recuperar viendo un anuncio", Violet) {
                 if (vip) { if (profile.repairStreak(withGems = false)) onDone() }
                 else activity?.let { act -> AdManager.showRewardedAd(act, placement = "streak_repair") { if (profile.repairStreak(withGems = false)) onDone() } }

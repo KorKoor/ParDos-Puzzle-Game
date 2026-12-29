@@ -87,7 +87,10 @@ fun RetentionSection(
     }
 
     Column(modifier = modifier) {
-        com.korkoor.pardos.ui.newyear.NewYearCard(allowGift = !suppress && !showWhatsNew && checkIn?.comeback == null, onChanged = onProfileChanged)
+        com.korkoor.pardos.ui.newyear.NewYearCard(
+            allowGift = !suppress && !showWhatsNew && !showPrimer && checkIn?.comeback == null && repairStreak == null &&
+                levelRewards.isEmpty() && leagueResult == null && unlockedSkins.isEmpty(),
+            onChanged = onProfileChanged)
         TodayStrip(
             retention = retention,
             onChest = { dialog = HubDialog.CHEST },
@@ -115,8 +118,8 @@ fun RetentionSection(
             )
             showHalloween && !showWhatsNew && !showPrimer -> {
                 val eco = remember { com.korkoor.pardos.data.local.EconomyManager(context) }
-                val owned = com.korkoor.pardos.domain.shop.TileSkin.HALLOWEEN.id in eco.ownedSkins.value
-                val equipped = eco.equippedSkin.value == com.korkoor.pardos.domain.shop.TileSkin.HALLOWEEN
+                val owned = remember { com.korkoor.pardos.domain.shop.TileSkin.HALLOWEEN.id in eco.ownedSkins.value }
+                val equipped = remember { eco.equippedSkin.value == com.korkoor.pardos.domain.shop.TileSkin.HALLOWEEN }
                 val seen = {
                     showHalloween = false
                     val year = com.korkoor.pardos.domain.retention.Civil.fromEpochDay(com.korkoor.pardos.data.local.LocalDay.today()).year

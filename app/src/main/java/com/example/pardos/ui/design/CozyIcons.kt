@@ -70,7 +70,7 @@ val LocalCozyClock = staticCompositionLocalOf<State<Float>> { object : State<Flo
 @Composable
 fun CozyClockProvider(content: @Composable () -> Unit) {
     val context = androidx.compose.ui.platform.LocalContext.current
-    remember { PowerProfile.start(context) }
+    remember { PowerProfile.start(context); true }
     // Un solo latido para toda la app: 30 fotogramas por segundo (menos con ahorro de batería o si el teléfono se calienta)
     // y solo mientras la app está a la vista.
     val owner = androidx.compose.ui.platform.LocalLifecycleOwner.current

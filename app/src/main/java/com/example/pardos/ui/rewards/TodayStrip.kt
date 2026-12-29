@@ -1,5 +1,7 @@
 package com.korkoor.pardos.ui.rewards
 
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.graphics.compositeOver
 import com.korkoor.pardos.ui.design.CozyText
 
@@ -169,9 +171,10 @@ private fun TodayTile(
 @Composable
 internal fun CardDialog(onDismiss: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
     Dialog(onDismissRequest = onDismiss) {
-        Box(Modifier.fillMaxWidth().popIn()) {
+        // En pantallas bajas, en horizontal o con letra grande la tarjeta se desplaza en vez de cortarse
+        Box(Modifier.fillMaxWidth().popIn().verticalScroll(rememberScrollState())) {
             JellyColumn(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().padding(bottom = 10.dp),
                 shape = RoundedCornerShape(Radius.XLarge),
                 lipHeight = 8.dp,
                 padding = PaddingValues(22.dp),
