@@ -42,19 +42,19 @@ private struct HubDaily: Decodable {
     let coins: Int
 }
 
-private func decodeHub<T: Decodable>(_ type: T.Type, _ json: String) -> T? {
+func decodeHub<T: Decodable>(_ type: T.Type, _ json: String) -> T? {
     guard let data = json.data(using: .utf8) else { return nil }
     return try? JSONDecoder().decode(type, from: data)
 }
 
 /// Texto traducido con huecos (%d, %@).
-private func locf(_ key: String, _ args: CVarArg...) -> String {
+func locf(_ key: String, _ args: CVarArg...) -> String {
     return String(format: loc(key), arguments: args)
 }
 
-private let deep = Color(hex: 0x14283F)
-private let deepSoft = Color(hex: 0x22466A)
-private let gilt = Color(hex: 0xF2C85B)
+let deep = Color(hex: 0x14283F)
+let deepSoft = Color(hex: 0x22466A)
+let gilt = Color(hex: 0xF2C85B)
 
 /// Día local (días desde 1970): los acertijos cambian a medianoche, como en Android.
 private var todayNumber: Int {
@@ -66,6 +66,7 @@ private enum HubPage: Equatable {
     case hub, daily, time, puzzle, relax, shapes, editor
     case shape(Int, String)
     case custom
+    case expedition, garden
 }
 
 // MARK: - Tarjeta de Inicio
@@ -80,7 +81,7 @@ struct ModesCard: View {
                 VStack(alignment: .leading, spacing: 3) {
                     Text(loc("MODOS"))
                         .font(.system(size: 11, weight: .heavy)).kerning(2.5).foregroundColor(gilt)
-                    Text(loc("Cinco maneras de jugar"))
+                    Text(loc("Expedición, jardín y más"))
                         .font(.system(size: 18, weight: .black, design: .rounded)).foregroundColor(.white)
                     Text(loc("Acertijos del día, contrarreloj, relax, formas y tus niveles"))
                         .font(.system(size: 11, weight: .semibold)).foregroundColor(.white.opacity(0.6))
@@ -129,11 +130,13 @@ struct ModesSheet: View {
             EndlessGameView(session: session, mode: .shape(index, title), back: { page = .shapes })
         case .editor: EditorView(session: session, play: { page = .custom }, back: { page = .hub })
         case .custom: EndlessGameView(session: session, mode: .custom, back: { page = .editor })
+        case .expedition: ExpeditionView(back: { page = .hub })
+        case .garden: GardenView(back: { page = .hub })
         }
     }
 }
 
-private struct HubHeader: View {
+struct HubHeader: View {
     let title: String
     let subtitle: String
     let back: () -> Void
@@ -155,7 +158,7 @@ private struct HubHeader: View {
     }
 }
 
-private struct HubButton: View {
+struct HubButton: View {
     let title: String
     var enabled: Bool = true
     let action: () -> Void
@@ -191,6 +194,8 @@ private struct HubList: View {
         return ScrollView(showsIndicators: false) {
             VStack(spacing: 10) {
                 HubHeader(title: loc("Modos"), subtitle: loc("Partidas cortas, sin tocar tu mapa"), back: close)
+                option("cozy.crown", "Expedición", loc("Fichas especiales, guardianes y una mejora tras cada tablero"), .expedition)
+                option("cozy.heart", "Tu jardín", loc("Los guardianes que venciste viven aquí"), .garden)
                 option("cozy.flame", "Acertijos del día",
                        done ? locf("Hechos por hoy · racha %d", streak) : locf("Tres para todos, un intento cada uno · racha %d", streak), .daily)
                 option("cozy.timer", "Contrarreloj", locf("60 segundos. Las fusiones grandes dan tiempo. Récord: %d", record), .time)
@@ -231,6 +236,7 @@ private struct HubList: View {
 struct HubBoardView: View {
     let board: HubBoard
     let side: CGFloat
+    var fog: Bool = false
     var onCell: ((Int) -> Void)? = nil
     var onSwipe: ((Int) -> Void)? = nil
 
@@ -274,7 +280,7 @@ struct HubBoardView: View {
                 .allowsHitTesting(false)
             }
             ForEach(board.tiles) { tile in
-                HubTileView(tile: tile, size: cell)
+                HubTileView(tile: tile, size: cell, fog: fog)
                     .position(center(tile.row, tile.col))
                     .allowsHitTesting(false)
             }
@@ -310,6 +316,7 @@ struct HubBoardView: View {
 private struct HubTileView: View {
     let tile: HubTile
     let size: CGFloat
+    var fog: Bool = false
 
     private var fill: Color {
         switch tile.kind {
@@ -329,7 +336,7 @@ private struct HubTileView: View {
             RoundedRectangle(cornerRadius: size * 0.2, style: .continuous).fill(fill)
             RoundedRectangle(cornerRadius: size * 0.2, style: .continuous).stroke(Color.white.opacity(0.35), lineWidth: 1)
             if showsNumber {
-                Text("\(tile.value)")
+                Text(fog ? "?" : "\(tile.value)")
                     .font(.system(size: size * (tile.value >= 1000 ? 0.28 : 0.40), weight: .black, design: .rounded))
                     .foregroundColor(tile.kind == "ice" ? deep : tileTextColor(tile.value))
                     .opacity(tile.kind == "ghost" ? 0.55 : 1)
@@ -383,7 +390,7 @@ private struct HubGameLayout<Footer: View>: View {
     }
 }
 
-private struct HubResult<Buttons: View>: View {
+struct HubResult<Buttons: View>: View {
     let title: String
     let lines: [String]
     @ViewBuilder let buttons: () -> Buttons
@@ -407,7 +414,7 @@ private struct HubResult<Buttons: View>: View {
     }
 }
 
-private extension AppModel {
+extension AppModel {
     func payArcade(_ coins: Int) {
         guard coins > 0 else { return }
         _ = act { meta in
