@@ -910,7 +910,7 @@ class MetaSession {
     }
 
     /** Estado de la fiesta: solo está activa del 29 de diciembre al 10 de enero. */
-    fun newYear(): String {
+    fun partyState(): String {
         if (!newYearOn) return obj("active" to false)
         val ny = com.korkoor.pardos.domain.events.NewYear
         val p = newYearProgress()
@@ -923,7 +923,7 @@ class MetaSession {
     }
 
     /** Cobra una campanada cumplida; la número 12 regala además la skin Nochevieja. */
-    fun newYearClaim(number: Int): String {
+    fun partyClaim(number: Int): String {
         val ny = com.korkoor.pardos.domain.events.NewYear
         val bell = ny.bells.firstOrNull { it.number == number } ?: return no("")
         if (!newYearOn || store.bool(nyKey("bell$number")) || !bell.done(newYearProgress())) return no("")
@@ -935,7 +935,7 @@ class MetaSession {
         return ok("coins" to bell.coins, "gems" to bell.gems)
     }
 
-    fun newYearGift(): String {
+    fun partyGift(): String {
         val ny = com.korkoor.pardos.domain.events.NewYear
         if (!newYearOn || store.bool(nyKey("gift"))) return no("")
         store.setBool(nyKey("gift"), true)

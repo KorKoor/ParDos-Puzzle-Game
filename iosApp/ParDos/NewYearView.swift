@@ -29,7 +29,7 @@ private let champagne = Color(hex: 0xF4D58A)
 
 private extension AppModel {
     func loadNewYear() -> NewYearData? {
-        guard let data = decodeHub(NewYearData.self, meta.newYear()), data.active else { return nil }
+        guard let data = decodeHub(NewYearData.self, meta.partyState()), data.active else { return nil }
         return data
     }
 }
@@ -86,7 +86,7 @@ private struct NewYearSheet: View {
                                 ArtView(id: "cozy.gift").frame(width: 64, height: 64)
                                 Text(locf("Tu regalo: %d monedas, %d gemas y un cofre épico", d.giftCoins ?? 0, d.giftGems ?? 0))
                                     .font(.system(size: 13, weight: .bold)).foregroundColor(.white).multilineTextAlignment(.center)
-                                HubButton(title: loc("Abrir regalo")) { claim { $0.newYearGift() } }
+                                HubButton(title: loc("Abrir regalo")) { claim { $0.partyGift() } }
                             }
                             .padding(16)
                             .background(RoundedRectangle(cornerRadius: 22, style: .continuous).fill(Color.white.opacity(0.10)))
@@ -111,13 +111,13 @@ private struct NewYearSheet: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(loc(b.title)).font(.system(size: 14, weight: .black, design: .rounded)).foregroundColor(.white)
                 ProgressView(value: Double(b.value), total: Double(max(1, b.target))).tint(champagne)
-                Text("\(b.value)/\(b.target) · " + locf("%d monedas · %d gemas", b.coins, b.gems) + (b.chests > 0 ? " · " + locf("%d cofres épicos", b.chests) : ""))
+                Text(detail(b))
                     .font(.system(size: 11, weight: .semibold)).foregroundColor(.white.opacity(0.65))
             }
             if b.claimed {
                 Image(systemName: "checkmark.circle.fill").foregroundColor(champagne)
             } else if b.done {
-                Button(action: { claim { $0.newYearClaim(number: Int32(b.number)) } }) {
+                Button(action: { claim { $0.partyClaim(number: Int32(b.number)) } }) {
                     Text(loc("Cobrar"))
                         .font(.system(size: 12, weight: .black)).foregroundColor(night)
                         .padding(.horizontal, 12).padding(.vertical, 8)
@@ -128,6 +128,16 @@ private struct NewYearSheet: View {
         }
         .padding(12)
         .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Color.white.opacity(0.08)))
+    }
+
+    private func detail(_ b: NewYearData.Bell) -> String {
+        var text: String = "\(b.value)/\(b.target) · "
+        text += locf("%d monedas · %d gemas", b.coins, b.gems)
+        if b.chests > 0 {
+            text += " · "
+            text += locf("%d cofres épicos", b.chests)
+        }
+        return text
     }
 
     private func claim(_ block: (MetaSession) -> String) {
