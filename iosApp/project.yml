@@ -44,7 +44,7 @@ targets:
         UIUserInterfaceStyle: Light
         # Identificador de PRUEBA de Google (cambiar por el real de AdMob antes de publicar)
         GADApplicationIdentifier: ca-app-pub-3940256099942544~1458002511
-        CFBundleLocalizations: [es, en]
+        CFBundleLocalizations: [es, en, pt]
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UISupportedInterfaceOrientations~ipad:
           - UIInterfaceOrientationPortrait

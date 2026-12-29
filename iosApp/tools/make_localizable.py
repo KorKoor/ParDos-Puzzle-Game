@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Genera iosApp/ParDos/en.lproj/Localizable.strings a partir de translations_en.py.
+"""Genera iosApp/ParDos/en.lproj y pt.lproj a partir de translations_en.py y translations_pt.py.
 Los textos con variables (\\(x)) se escriben en todas las combinaciones de %lld (numero) y %@ (texto), porque desde el codigo no se sabe
 de que tipo es cada variable. Uso: python make_localizable.py"""
 import io
@@ -11,8 +11,9 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from translations_en import T  # noqa: E402
+from translations_pt import T as PT  # noqa: E402
 
-OUT_DIR = os.path.normpath(os.path.join(HERE, "..", "ParDos", "en.lproj"))
+APP_DIR = os.path.normpath(os.path.join(HERE, "..", "ParDos"))
 
 
 def split_slots(text):
@@ -52,10 +53,16 @@ def esc(s):
 
 
 def main():
+    write(T, "en.lproj")
+    write(PT, "pt.lproj")
+
+
+def write(table, folder):
+    out_dir = os.path.join(APP_DIR, folder)
     lines = ["/* Generado por iosApp/tools/make_localizable.py: no editar a mano. */", ""]
     seen = set()
     count = 0
-    for es, en in sorted(T.items()):
+    for es, en in sorted(table.items()):
         parts = split_slots(es)
         nslots = sum(1 for k, _ in parts if k == "v")
         combos = list(itertools.product(("%lld", "%@"), repeat=nslots)) if nslots else [()]
@@ -72,10 +79,10 @@ def main():
             seen.add(key)
             lines.append('"%s" = "%s";' % (esc(key), esc(val)))
             count += 1
-    os.makedirs(OUT_DIR, exist_ok=True)
-    with io.open(os.path.join(OUT_DIR, "Localizable.strings"), "w", encoding="utf-8") as fh:
+    os.makedirs(out_dir, exist_ok=True)
+    with io.open(os.path.join(out_dir, "Localizable.strings"), "w", encoding="utf-8") as fh:
         fh.write("\n".join(lines) + "\n")
-    print(count, "entradas para", len(T), "textos")
+    print(count, "entradas para", len(table), "textos", folder)
 
 
 if __name__ == "__main__":
