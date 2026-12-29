@@ -120,7 +120,9 @@ internal fun GameHeader(
         AnimatedLevelDisplay(
             level = state.currentLevel,
             textColor = currentTheme.inkColor,
-            titleOverride = titleOverride,
+            // En el Panteón el número interno no dice nada: se muestra la sala y el jefe
+            titleOverride = titleOverride ?: com.korkoor.pardos.domain.level.Pantheon.bossOf(state.currentLevel)
+                ?.let { "SALA ${it.room + 1} · ${it.position + 1}" },
             compact = compact,
             labelRes = when (state.gameMode) {
                 GameMode.CARRERA -> R.string.stage_label

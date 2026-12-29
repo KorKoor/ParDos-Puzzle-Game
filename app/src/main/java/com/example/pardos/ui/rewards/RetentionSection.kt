@@ -25,7 +25,8 @@ fun RetentionSection(
     onAlbum: () -> Unit,
     onBuyPiggy: () -> Unit,
     modifier: Modifier = Modifier,
-    onProfileChanged: () -> Unit = {}
+    onProfileChanged: () -> Unit = {},
+    onPantheon: (Int) -> Unit = {}
 ) {
     val context = LocalContext.current
     val retention = remember { RetentionManager(context) }
@@ -95,6 +96,7 @@ fun RetentionSection(
             onChanged = onProfileChanged)
         com.korkoor.pardos.ui.expedition.ExpeditionCard(onChanged = onProfileChanged)
         com.korkoor.pardos.ui.garden.GardenCard()
+        com.korkoor.pardos.ui.pantheon.PantheonCard(onPlay = onPantheon)
         TodayStrip(
             retention = retention,
             onChest = { dialog = HubDialog.CHEST },

@@ -151,7 +151,8 @@ fun GameScreen(
                 context.getSharedPreferences("pardos_storage", android.content.Context.MODE_PRIVATE).getInt("stars_level_1", 0) > 0
         )
     }
-    val inCampaign = state.gameMode == GameMode.CLASICO && viewModel.dailyChallengeThemeIndex == null
+    val inCampaign = state.gameMode == GameMode.CLASICO && viewModel.dailyChallengeThemeIndex == null &&
+        !com.korkoor.pardos.domain.level.Pantheon.isPantheon(state.currentLevel)
     val tutorialOn = !tutorialDone && inCampaign && state.currentLevel == 1 && !state.isGameOver && !state.isLevelCompleted && !viewModel.showLevelSummary
     // Estrellas en vivo: solo campaña sin reloj (los límites salen de la misma regla que las estrellas finales)
     val starLimits = remember(state.currentLevel, inCampaign, viewModel.towerActive) {

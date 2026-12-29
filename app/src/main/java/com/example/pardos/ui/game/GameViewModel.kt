@@ -268,7 +268,9 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
     }
     private val KEY_WIN_STREAK = "campaign_win_streak"
 
-    private fun isCampaignRun() = currentMode == GameMode.CLASICO && dailyChallengeThemeIndex == null && !towerActive
+    private fun isCampaignRun() = currentMode == GameMode.CLASICO && dailyChallengeThemeIndex == null && !towerActive && !isPantheonRun()
+
+    private fun isPantheonRun() = com.korkoor.pardos.domain.level.Pantheon.isPantheon(_boardState.value.currentLevel)
 
     // --- TORRE INFINITA: pisos seguidos con corazones (ver domain/tower) ---
     var towerActive by mutableStateOf(false)
@@ -1476,7 +1478,9 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             val currentLvl = _boardState.value.currentLevel
 
             // 🪙 Monedas: se calculan ANTES de guardar el progreso (para saber si es primera vez)
-            val firstClear = levelStore.starsFor(currentMode, currentLvl) == 0
+            val pantheon = isPantheonRun()
+            val firstClear = if (pantheon) com.korkoor.pardos.data.local.PantheonStore(getApplication()).stars(currentLvl) == 0
+                else levelStore.starsFor(currentMode, currentLvl) == 0
             val rawCoins = com.korkoor.pardos.domain.rewards.CoinRewards.forLevelWin(
                 _boardState.value.starsEarned, firstClear
             ) + (activeSpec?.let { LevelRules.coinBonus(it) } ?: 0)
@@ -1541,7 +1545,12 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
                 com.korkoor.pardos.data.local.PrestigeManager(getApplication()).onDailyDone()
             }
 
-            saveLevelProgress(
+            // El Panteón guarda sus estrellas aparte: si no, el mapa creería que llegaste al nivel 100.000
+            if (pantheon) {
+                lastRunWasRecord = false
+                val prize = com.korkoor.pardos.data.local.PantheonStore(getApplication()).win(currentLvl, _boardState.value.starsEarned)
+                lastCoinsEarned += prize.coins
+            } else saveLevelProgress(
                 level = currentLvl,
                 stars = _boardState.value.starsEarned,
                 finalTime = finalTimeUsed,
@@ -1553,7 +1562,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             com.korkoor.pardos.data.local.PrestigeManager(getApplication()).onLevelWon(
                 activeSpec?.kind ?: com.korkoor.pardos.domain.level.LevelKind.ZEN, activeSpec?.isBoss == true, peakFlowTier, winStreak
             )
-            saveRecord()
+            if (!pantheon) saveRecord()
             prefs.edit().remove(KEY_SAVED_SCORE).apply()
 
             // --- CÓDIGO PARA PERFIL Y NUBE ---
@@ -1561,7 +1570,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             profileManager.addXpForLevelVictory(_boardState.value.starsEarned)
 
             // PERSISTENCIA DE CAMPAÑA
-            profileManager.updateCampaignLevel(currentLvl + 1)
+            if (!pantheon) profileManager.updateCampaignLevel(currentLvl + 1)
 
             // --- MISIONES DIARIAS ---
             val finalTimeSecs = (finalTimeUsed / 1000).toInt()
@@ -1771,7 +1780,8 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             return
         }
         val currentState = _boardState.value
-        val nextLv = currentState.currentLevel + 1
+        val pantheonLast = com.korkoor.pardos.domain.level.Pantheon.BASE + com.korkoor.pardos.domain.level.Pantheon.TOTAL
+        val nextLv = if (isPantheonRun()) minOf(currentState.currentLevel + 1, pantheonLast) else currentState.currentLevel + 1
 
         viewModelScope.launch {
             showLevelSummary = false

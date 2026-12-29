@@ -74,6 +74,7 @@ import com.korkoor.pardos.ui.design.HalloweenGarland
 @Composable
 fun MenuScreen(
     onPlayClick: () -> Unit,
+    onPantheon: (Int) -> Unit = {},
     onCustomClick: () -> Unit,
     onRecordsClick: () -> Unit,
     onAchievementsClick: () -> Unit,
@@ -264,6 +265,7 @@ fun MenuScreen(
                         )
                     }
                     com.korkoor.pardos.ui.rewards.RetentionSection(
+                        onPantheon = onPantheon,
                         suppress = showPrivacyDisclaimer || showTutorial || showDailyReward,
                         piggyPrice = piggyPrice, onSeason = onSeasonClick, onWheel = onWheelClick,
                         onAlbum = onCollectionClick, onBuyPiggy = onBuyPiggy,
@@ -353,6 +355,7 @@ fun MenuScreen(
 
                     Spacer(Modifier.height(14.dp))
                     com.korkoor.pardos.ui.rewards.RetentionSection(
+                        onPantheon = onPantheon,
                         suppress = showPrivacyDisclaimer || showTutorial || showDailyReward,
                         piggyPrice = piggyPrice, onSeason = onSeasonClick, onWheel = onWheelClick,
                         onAlbum = onCollectionClick, onBuyPiggy = onBuyPiggy,

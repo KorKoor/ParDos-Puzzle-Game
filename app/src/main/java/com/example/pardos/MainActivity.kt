@@ -143,7 +143,6 @@ class MainActivity : ComponentActivity() {
         com.korkoor.pardos.audio.GameAudio.init(this)
         // El permiso de avisos ya no se pide al abrir: lo pide `NotificationPrimerDialog` tras la primera victoria
 
-        com.korkoor.pardos.ui.game.logic.AdManager.initialize(this)
         WindowCompat.enableEdgeToEdge(window)
         WindowCompat.getInsetsController(window, window.decorView).apply {
             isAppearanceLightStatusBars = true
@@ -182,6 +181,10 @@ class MainActivity : ComponentActivity() {
             profileManager.checkAndUpdateStreak()
         }
         healCampaignLevel(profileManager)
+
+        // Los anuncios arrancan con la ventana ya montada: el SDK carga WebView en otro hilo y, si coincide con su
+        // creación, Android a veces no encuentra sus propios recursos y la app se cierra al abrir
+        window.decorView.post { com.korkoor.pardos.ui.game.logic.AdManager.initialize(this) }
 
         setContent {
             com.korkoor.pardos.ui.design.CozyClockProvider {
@@ -380,6 +383,11 @@ class MainActivity : ComponentActivity() {
                                 } else {
                                     MenuScreen(
                                         onPlayClick = onPlayAction,
+                                        onPantheon = { level ->
+                                            gameViewModel.updateAccessibilitySpawnAssist(false)
+                                            gameViewModel.startCampaignLevel(level)
+                                            currentScreen = Screen.Game
+                                        },
                                         onCustomClick = onCustomAction,
                                         onRecordsClick = onRecordsAction,
                                         onAchievementsClick = onAchievementsAction,
