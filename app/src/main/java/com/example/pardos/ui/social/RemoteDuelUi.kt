@@ -167,7 +167,7 @@ fun RemoteDuelOverlay(
                                                             }
                                                         },
                                                         modifier = Modifier.fillMaxWidth()
-                                                    ) { Text("⚔  ${friend.name}", color = Navy, fontWeight = FontWeight.Bold) }
+                                                    ) { Text(friend.name, color = Navy, fontWeight = FontWeight.Bold) }
                                                 }
                                             }
                                         }

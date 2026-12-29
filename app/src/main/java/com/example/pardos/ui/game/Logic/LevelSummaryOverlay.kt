@@ -277,7 +277,7 @@ private fun RecordBadge() {
     }
     Spacer(Modifier.height(8.dp))
     com.korkoor.pardos.ui.design.CozyText(
-        text = "★ ¡NUEVO RÉCORD!", fontSize = 12.sp, fontWeight = FontWeight.Black, letterSpacing = 1.sp,
+        text = "¡NUEVO RÉCORD!", fontSize = 12.sp, fontWeight = FontWeight.Black, letterSpacing = 1.sp,
         color = Color(0xFFB07A10),
         modifier = Modifier
             .graphicsLayer { scaleX = pop.value; scaleY = pop.value; alpha = pop.value.coerceIn(0f, 1f) }

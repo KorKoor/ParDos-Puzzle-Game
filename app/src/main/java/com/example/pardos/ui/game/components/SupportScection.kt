@@ -30,7 +30,7 @@ fun SupportCreatorDialog(onDismiss: () -> Unit, currentTheme: GameTheme) {
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
-                "HECHO CON ☕ POR KOR/n/tCarlos García Huerta :)",
+                "HECHO CON CARIÑO POR KOR/n/tCarlos García Huerta :)",
                 fontSize = 10.sp,
                 fontWeight = FontWeight.Black,
                 letterSpacing = 2.sp,

@@ -64,7 +64,7 @@
     <string name="victory_well_done">¡BIEN HECHO!</string>
     <string name="next_button">SIGUIENTE</string>
     <string name="personal_records">RÉCORDS PERSONALES</string>
-    <string name="records_combined_format">🏆 %1$d Movs  •  ⏱️ %2$s</string>
+    <string name="records_combined_format">%1$d Movs  •  %2$s</string>
     <string name="objective_title">Objetivo</string>
     <string name="records_subtitle">Tus mejores movimientos registrados</string>
     <string name="back_to_menu">VOLVER AL MENÚ</string>

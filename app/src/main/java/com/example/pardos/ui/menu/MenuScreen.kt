@@ -437,7 +437,7 @@ fun SupportCreatorContent(currentTheme: GameTheme, onDismiss: () -> Unit) {
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             CozyText(
-                text = "HECHO CON ❤️ POR KOR (CARLOS) :)",
+                text = "HECHO CON CARIÑO POR KOR (CARLOS) :)",
                 fontSize = 10.sp,
                 fontWeight = FontWeight.Black,
                 letterSpacing = 2.sp,

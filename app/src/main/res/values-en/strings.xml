@@ -66,7 +66,7 @@
     <string name="victory_well_done">WELL DONE!</string>
     <string name="next_button">NEXT</string>
     <string name="personal_records">PERSONAL RECORDS</string>
-    <string name="records_combined_format">🏆 %1$d Moves  •  ⏱️ %2$s</string>
+    <string name="records_combined_format">%1$d Moves  •  %2$s</string>
     <string name="objective_title">Goal</string>
     <string name="records_subtitle">Your best recorded moves</string>
     <string name="ach_collection_title">Collection completed</string>

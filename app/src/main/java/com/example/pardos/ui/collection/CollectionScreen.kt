@@ -628,7 +628,7 @@ private fun SparesTab(copies: Map<String, Int>, sellTenths: Int, onPick: (Collec
                 row.forEach { (c, n) ->
                     Column(Modifier.weight(1f).clickable { onPick(c) }, horizontalAlignment = Alignment.CenterHorizontally) {
                         CollectibleCard(c, Modifier.fillMaxWidth(), copies = n + 1, animate = false)
-                        Text("+${SellRules.value(c, sellTenths)} 🪙  ·  ${c.rarity.tradeTokens} 🎟", fontSize = 9.sp, fontWeight = FontWeight.Bold, color = InkSecondary, modifier = Modifier.padding(top = 4.dp))
+                        Text("+${SellRules.value(c, sellTenths)} monedas  ·  ${c.rarity.tradeTokens} fichas", fontSize = 9.sp, fontWeight = FontWeight.Bold, color = InkSecondary, modifier = Modifier.padding(top = 4.dp))
                     }
                 }
                 repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
@@ -650,7 +650,7 @@ private fun TradeTab(
         // fichas
         Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(Brush.linearGradient(listOf(PurpleDeep, PurpleMid))).padding(14.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("🎟", fontSize = 26.sp)
+                com.korkoor.pardos.ui.art.ArtImage("cozy.dice", Modifier.size(32.dp))
                 Spacer(Modifier.width(10.dp))
                 Column(Modifier.weight(1f)) {
                     Text("Fichas de intercambio: $tokens", fontSize = 15.sp, fontWeight = FontWeight.Black, color = Color.White)
@@ -803,7 +803,7 @@ private fun TradeTab(
                             }
                             val enough = tokens >= cost
                             Text(
-                                "PROPONER · $cost 🎟", fontSize = 9.sp, fontWeight = FontWeight.Black, color = if (enough) Color.White else Navy.copy(alpha = 0.4f), maxLines = 1,
+                                "PROPONER · $cost FICHAS", fontSize = 9.sp, fontWeight = FontWeight.Black, color = if (enough) Color.White else Navy.copy(alpha = 0.4f), maxLines = 1,
                                 modifier = Modifier.clip(RoundedCornerShape(10.dp)).background(if (enough) Color(0xFF6A4CE0) else Navy.copy(alpha = 0.08f)).clickable(enabled = enough) {
                                     trades.propose(f.uid, f.name, TradeOffer(s.give.id, s.want.id)) { err ->
                                         onToast(err ?: "¡Propuesta enviada a ${f.name}! Te avisaremos cuando responda.")
