@@ -15,8 +15,8 @@ android {
         applicationId = "com.korkoor.pardos"
         minSdk = 24
         targetSdk = 36
-        versionCode = 24
-        versionName = "3.1"
+        versionCode = 25
+        versionName = "4.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

@@ -1,5 +1,8 @@
 package com.korkoor.pardos.ui.rewards
 
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -89,15 +92,20 @@ fun RetentionSection(
         )
     }
 
+    // El menú se va abriendo: un jugador nuevo ve solo lo que ya puede entender
+    val reached = remember { ProfileManager(context).getProfile().currentCampaignLevel }
+
     Column(modifier = modifier) {
         com.korkoor.pardos.ui.newyear.NewYearCard(
             allowGift = !suppress && checkIn?.comeback == null && repairStreak == null && leagueResult == null &&
                 (returning || (!showWhatsNew && !showPrimer && levelRewards.isEmpty() && unlockedSkins.isEmpty())),
             onChanged = onProfileChanged)
-        com.korkoor.pardos.ui.expedition.ExpeditionCard(onChanged = onProfileChanged)
-        com.korkoor.pardos.ui.garden.GardenCard()
-        com.korkoor.pardos.ui.pantheon.PantheonCard(onPlay = onPantheon)
-        TodayStrip(
+        if (reached >= 5) {
+            com.korkoor.pardos.ui.expedition.ExpeditionCard(onChanged = onProfileChanged)
+            com.korkoor.pardos.ui.garden.GardenCard()
+        } else NextUnlock("La Expedición y tu Jardín", 5)
+        if (reached >= 20) com.korkoor.pardos.ui.pantheon.PantheonCard(onPlay = onPantheon)
+        if (reached >= 3) TodayStrip(
             retention = retention,
             onChest = { dialog = HubDialog.CHEST },
             onWheel = onWheel,
@@ -159,4 +167,16 @@ private fun markPrimerAsked(context: android.content.Context) {
         .putInt("notif_primer_day", com.korkoor.pardos.data.local.LocalDay.today())
         .putInt("notif_primer_count", prefs.getInt("notif_primer_count", 0) + 1)
         .apply()
+}
+
+/** Siempre queda algo pendiente: lo que se abre a continuación. */
+@Composable
+private fun NextUnlock(what: String, level: Int) {
+    androidx.compose.material3.Text(
+        "En el nivel $level se abre: $what",
+        modifier = Modifier.padding(vertical = 10.dp, horizontal = 8.dp),
+        fontSize = 13.sp,
+        fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+        color = androidx.compose.ui.graphics.Color(0xFF8A84A0)
+    )
 }

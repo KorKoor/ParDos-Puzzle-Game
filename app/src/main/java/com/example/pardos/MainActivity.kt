@@ -111,6 +111,11 @@ class MainActivity : ComponentActivity() {
 
     private var inAppUpdate: com.korkoor.pardos.data.local.InAppUpdate? = null
 
+    override fun onStop() {
+        super.onStop()
+        com.korkoor.pardos.widget.PardosWidget.refresh(this)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         Log.d(TAG, "onCreate - app launch start")
@@ -630,6 +635,8 @@ class MainActivity : ComponentActivity() {
         if (::notificationManager.isInitialized) {
             Log.d(TAG, "onPause -> scheduleAllNotifications")
             notificationManager.scheduleAllNotifications()
+            // Al volver a la app se cancela todo, así que el aviso de las doce se repone aquí
+            com.korkoor.pardos.notifications.NewYearMidnight.schedule(this)
         }
     }
 

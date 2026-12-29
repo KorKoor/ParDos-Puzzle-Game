@@ -9,15 +9,15 @@ data class WhatsNewItem(val icon: String, val title: String, val body: String)
  */
 object WhatsNew {
     /** Código de versión a partir del cual existen estas novedades. */
-    const val SINCE_VERSION = 24
+    const val SINCE_VERSION = 25
     const val MAX_ITEMS = 5
 
     val items: List<WhatsNewItem> = listOf(
-        WhatsNewItem("league", "¡Feliz año nuevo!", "Fuegos artificiales, confeti y la app vestida de medianoche y oro hasta el 10 de enero."),
-        WhatsNewItem("duel", "Las 12 campanadas", "Doce retos como las doce uvas. Complétalos y llévate la skin Nochevieja."),
-        WhatsNewItem("chest", "Tu regalo de regreso", "Monedas del año, gemas y un cofre épico te esperan en el menú."),
-        WhatsNewItem("map", "Tu año en ParDos", "Mira tus números del año y compártelos con quien quieras retar."),
-        WhatsNewItem("settings", "Más jefes y secretos", "Jefe de la semana, retos bonus, Frenesí, Calma y un bestiario por completar.")
+        WhatsNewItem("league", "¡Feliz año nuevo!", "Fuegos, las 12 campanadas y tu regalo de regreso hasta el 10 de enero."),
+        WhatsNewItem("duel", "Expedición", "Comodines, bombas, hielo y una mejora a elegir tras cada tablero."),
+        WhatsNewItem("map", "El Jardín y los Guardianes", "Recupera las semillas, reconstruye tu jardín y elige compañero."),
+        WhatsNewItem("chest", "El Panteón", "60 jefes en 12 salas, cada uno con sus propias reglas."),
+        WhatsNewItem("settings", "Más bonito y con widget", "Álbum ilustrado, sonidos nuevos y tu racha en la pantalla de inicio.")
     ).also { check(it.size <= MAX_ITEMS) }
 
     /**
