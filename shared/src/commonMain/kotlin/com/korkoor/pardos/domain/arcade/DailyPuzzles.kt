@@ -32,5 +32,5 @@ object DailyPuzzles {
     /** Resultado sin destripar las soluciones, para compartir. */
     fun share(p: DailyProgress): String =
         "ParDos · Acertijos del día\n" + p.marks.map { if (it == '1') "🟩" else "⬜" }.joinToString("") +
-            "\n🔥 Racha de ${p.streak} días"
+            "\n🔥 Racha: ${p.streak}"
 }

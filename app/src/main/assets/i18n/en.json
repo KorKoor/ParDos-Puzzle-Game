@@ -2962,5 +2962,7 @@
 "{0} de {1} acertados": "{0} of {1} correct",
 "Racha de {0} días": "{0}-day streak",
 "Mañana hay tres nuevos.": "Three new ones tomorrow.",
-"Acertijos del día, contrarreloj, relax y tableros con forma.": "Daily puzzles, time attack, relax and shaped boards."
+"Acertijos del día, contrarreloj, relax y tableros con forma.": "Daily puzzles, time attack, relax and shaped boards.",
+"Racha: {0}": "Streak: {0}",
+"🔥 Racha: {0}": "🔥 Streak: {0}"
 }

@@ -204,7 +204,7 @@ private fun ExpeditionScreen(onClose: () -> Unit) {
         }
         val board: @Composable (Modifier) -> Unit = { modifier ->
             BoxWithConstraints(modifier, contentAlignment = Alignment.Center) {
-                SpecialBoard(state.tiles, minOf(maxWidth, maxHeight, 520.dp), portals = Expedition.portalsOf(state), fog = state.fog > 0, onSwipe = ::swipe)
+                SpecialBoard(state.tiles, minOf(maxWidth, maxHeight, 520.dp), portals = Expedition.portalsOf(state), fog = state.fog > 0, onSwipe = { swipe(it) })
             }
         }
         if (wide) {

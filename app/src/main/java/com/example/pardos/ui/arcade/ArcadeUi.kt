@@ -351,7 +351,7 @@ private fun EndlessGame(mode: ArcadeMode, spec: BoardSpec, title: String, record
                 Spacer(Modifier.height(8.dp))
                 ExButton("Empezar de nuevo", true, Modifier.fillMaxWidth()) { run++ }
             },
-            board = { side -> SpecialBoard(state.tiles, side, spec.size, spec.walls, spec.portals, onSwipe = ::swipe) }
+            board = { side -> SpecialBoard(state.tiles, side, spec.size, spec.walls, spec.portals, onSwipe = { swipe(it) }) }
         )
         if (over) Overlay {
             Text(
@@ -412,7 +412,7 @@ private fun PuzzleGame(onBack: () -> Unit) {
                 )
             }
         },
-        board = { side -> SpecialBoard(state.tiles, side, puzzle.spec.size, star = puzzle.cell, onSwipe = ::swipe) }
+        board = { side -> SpecialBoard(state.tiles, side, puzzle.spec.size, star = puzzle.cell, onSwipe = { swipe(it) }) }
     )
 }
 
@@ -483,12 +483,12 @@ private fun DailyGame(onBack: () -> Unit) {
                     )
                 }
             },
-            board = { side -> SpecialBoard(state.tiles, side, puzzle.spec.size, star = puzzle.cell, onSwipe = ::swipe) }
+            board = { side -> SpecialBoard(state.tiles, side, puzzle.spec.size, star = puzzle.cell, onSwipe = { swipe(it) }) }
         )
         if (done) Overlay {
             val hits = progress.marks.count { it == '1' }
             Text("$hits de ${DailyPuzzles.COUNT} acertados", fontSize = 22.sp, fontWeight = FontWeight.Black, color = Color.White, textAlign = TextAlign.Center)
-            Text("Racha de ${progress.streak} días", fontSize = 14.sp, color = Gilt)
+            Text("Racha: ${progress.streak}", fontSize = 14.sp, color = Gilt)
             if (earned > 0) Text("+$earned monedas", fontSize = 15.sp, color = Color.White, fontWeight = FontWeight.Bold)
             Text("Mañana hay tres nuevos.", fontSize = 12.sp, color = Color.White.copy(alpha = 0.7f))
             Spacer(Modifier.height(16.dp))
