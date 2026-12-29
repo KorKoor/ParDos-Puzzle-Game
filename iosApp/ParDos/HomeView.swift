@@ -15,6 +15,7 @@ struct HomeView: View {
                 dailyCard
                 WeeklyBossCard()
                 PantheonCard()
+                ModesCard()
                 todayStrip
                 if let state = model.state {
                     if let happy = state.happyHour {

@@ -51,6 +51,7 @@ enum Sheet: Identifiable {
     case calendar
     case bestiary
     case pantheon
+    case modes
 
     var id: String {
         switch self {
@@ -72,6 +73,7 @@ enum Sheet: Identifiable {
         case .calendar: return "calendar"
         case .bestiary: return "bestiary"
         case .pantheon: return "pantheon"
+        case .modes: return "modes"
         }
     }
 }

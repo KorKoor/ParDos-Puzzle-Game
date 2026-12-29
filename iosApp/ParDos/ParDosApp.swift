@@ -119,6 +119,8 @@ struct RootView: View {
             BestiarySheet()
         case .pantheon:
             PantheonSheet()
+        case .modes:
+            ModesSheet()
         }
     }
 }
