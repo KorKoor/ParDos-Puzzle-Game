@@ -5,11 +5,11 @@ struct WhatsNewView: View {
     @EnvironmentObject var model: AppModel
 
     private let items: [(String, String, String)] = [
-        ("bag.fill", "Tienda y cofres", "Skins, efectos, ayudas, cofres y packs de gemas con precios de App Store."),
-        ("rectangle.stack.fill", "Álbum de 320 piezas", "Abre cofres, vende repetidas, crea piezas y hazlas brillantes."),
-        ("crown.fill", "Pase, ligas y prestigio", "Misiones, pase de temporada, liga semanal, 82 logros y rangos."),
-        ("flag.checkered", "Más modos", "Torre infinita, Carrera, Duelo, duelo a distancia con código y Studio."),
-        ("bell.fill", "Avisos", "Te avisamos del cofre gratis, el regalo del día y tu racha.")
+        ("party.popper.fill", "Año Nuevo", "Las 12 campanadas: doce retos con premios hasta el 10 de enero."),
+        ("map.fill", "Expedición y jardín", "Fichas especiales, guardianes y un jardín que crece contigo."),
+        ("square.grid.2x2.fill", "Modos nuevos", "Acertijos del día, contrarreloj, un movimiento, relax y formas."),
+        ("pencil", "Editor de niveles", "Dibuja un tablero y compártelo con un código."),
+        ("globe", "Portugués", "La app ahora también está en portugués.")
     ]
 
     var body: some View {
@@ -23,8 +23,8 @@ struct WhatsNewView: View {
                             .frame(width: 38, height: 38)
                             .background(Circle().fill(Theme.accent))
                         VStack(alignment: .leading, spacing: 1) {
-                            Text(items[i].1).font(.system(size: 14, weight: .black, design: .rounded)).foregroundColor(Theme.ink)
-                            Text(items[i].2).font(.system(size: 11, weight: .semibold)).foregroundColor(Theme.ink.opacity(0.55))
+                            Text(loc(items[i].1)).font(.system(size: 14, weight: .black, design: .rounded)).foregroundColor(Theme.ink)
+                            Text(loc(items[i].2)).font(.system(size: 11, weight: .semibold)).foregroundColor(Theme.ink.opacity(0.55))
                         }
                     }
                 }
@@ -43,7 +43,7 @@ extension AppModel {
             defaults.set(true, forKey: hKey)
             push(.info("¡Noche de brujas!", "Hasta el 2 de noviembre: skin de Halloween, mapa embrujado y monedas extra en la semana de la fiesta. ¡Buu!", "moon.stars.fill"))
         }
-        let version = 2
+        let version = 3
         let seen = defaults.integer(forKey: "whats_new_ios")
         if seen < version {
             defaults.set(version, forKey: "whats_new_ios")

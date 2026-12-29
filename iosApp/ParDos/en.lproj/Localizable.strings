@@ -43,6 +43,7 @@
 "Acertijo %%d: un solo deslizamiento" = "Puzzle %%d: a single swipe";
 "Acertijos del día" = "Daily puzzles";
 "Acertijos del día, contrarreloj, relax, formas y tus niveles" = "Daily puzzles, time attack, relax, shapes and your levels";
+"Acertijos del día, contrarreloj, un movimiento, relax y formas." = "Daily puzzles, time attack, one move, relax and shapes.";
 "Agregar" = "Add";
 "Agregar un amigo" = "Add a friend";
 "Ahora no" = "Not now";
@@ -66,6 +67,7 @@
 "Automático: el de Noche de brujas en octubre y el clásico el resto del año." = "Automatic: the Halloween Night icon in October and the classic one the rest of the year.";
 "Ayudas" = "Helpers";
 "AÑO NUEVO %%d" = "NEW YEAR %%d";
+"Año Nuevo" = "New Year";
 "Aún falta" = "Not yet";
 "Aún no has jugado ninguno." = "You haven't played any yet.";
 "Bahía Lunar" = "Moon Bay";
@@ -154,6 +156,7 @@
 "Desierto Dorado" = "Golden Desert";
 "Despacio se llega. Y si no, repetimos." = "Slow and steady. And if not, we go again.";
 "Dibuja un tablero y compártelo con un código" = "Draw a board and share it with a code";
+"Dibuja un tablero y compártelo con un código." = "Draw a board and share it with a code.";
 "Dinamita" = "Dynamite";
 "Diseña tus propias fichas: acabado, colores, fondo y partículas." = "Design your own tiles: finish, colors, background and particles.";
 "Doce retos, como las doce uvas" = "Twelve goals, like the twelve grapes";
@@ -192,6 +195,7 @@
 "Ese código no está completo o tiene un error." = "That code is incomplete or has a mistake.";
 "Ese día ya no se puede recuperar" = "That day can no longer be recovered";
 "Esperar" = "Wait";
+"Expedición y jardín" = "Expedition and garden";
 "Expedición · tablero %%d" = "Expedition · board %%d";
 "Expedición, jardín y más" = "Expedition, garden and more";
 "Faltan %lld puntos para %lld" = "%1$lld points to %2$lld";
@@ -204,6 +208,7 @@
 "Farol" = "Lantern";
 "Feliz %%d" = "Happy %%d";
 "Ficha de intercambio" = "Trade token";
+"Fichas especiales, guardianes y un jardín que crece contigo." = "Special tiles, guardians and a garden that grows with you.";
 "Fichas especiales, guardianes y una mejora tras cada tablero" = "Special tiles, guardians and an upgrade after every board";
 "Fin de la expedición" = "End of the expedition";
 "Fondo" = "Background";
@@ -278,6 +283,7 @@
 "LA HISTORIA" = "THE STORY";
 "LISTO" = "DONE";
 "LOGRO DESBLOQUEADO" = "ACHIEVEMENT UNLOCKED";
+"La app ahora también está en portugués." = "The app is now also in Portuguese.";
 "La campanada 12 regala la skin Nochevieja" = "Chime 12 gives you the New Year's Eve skin";
 "La ficha más alta · %%d jugadas" = "Highest tile · %%d moves";
 "La ficha que termina en un portal sale por el otro" = "A tile that lands on a portal comes out the other one";
@@ -286,6 +292,7 @@
 "La próxima partida te echo una mano." = "I'll give you a hand next game.";
 "Lanzar un reto" = "Start a challenge";
 "Las 12 campanadas" = "The 12 chimes";
+"Las 12 campanadas: doce retos con premios hasta el 10 de enero." = "The 12 chimes: twelve goals with prizes until January 10.";
 "Las estrellas de tu mapa lo hacen crecer" = "The stars from your map make it grow";
 "Leer código" = "Read code";
 "Leer el tablero" = "Read the board";
@@ -330,6 +337,7 @@
 "Misiones" = "Missions";
 "Misiones de hoy" = "Today's missions";
 "Modos" = "Modes";
+"Modos nuevos" = "New modes";
 "Monedas x2 en cada victoria" = "Coins x2 on every win";
 "Mostrar todas" = "Show all";
 "Movimiento" = "Motion";
@@ -419,6 +427,7 @@
 "Podrás cambiarlos cuando quieras en tu perfil." = "You can change them any time in your profile.";
 "Portal" = "Portal";
 "Portales" = "Portals";
+"Portugués" = "Portuguese";
 "Premio por tu constancia" = "Reward for your consistency";
 "Premio semanal cobrado" = "Weekly prize claimed";
 "Prestigio" = "Prestige";

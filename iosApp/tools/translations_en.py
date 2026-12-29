@@ -587,4 +587,14 @@ T = {
     "Junta 500 parejas": "Merge 500 pairs",
     "Vence a un jefe": "Defeat a boss",
     "Gana 20 niveles": "Win 20 levels",
+    # Novedades
+    "Año Nuevo": "New Year",
+    "Las 12 campanadas: doce retos con premios hasta el 10 de enero.": "The 12 chimes: twelve goals with prizes until January 10.",
+    "Expedición y jardín": "Expedition and garden",
+    "Fichas especiales, guardianes y un jardín que crece contigo.": "Special tiles, guardians and a garden that grows with you.",
+    "Modos nuevos": "New modes",
+    "Acertijos del día, contrarreloj, un movimiento, relax y formas.": "Daily puzzles, time attack, one move, relax and shapes.",
+    "Dibuja un tablero y compártelo con un código.": "Draw a board and share it with a code.",
+    "Portugués": "Portuguese",
+    "La app ahora también está en portugués.": "The app is now also in Portuguese.",
 }
