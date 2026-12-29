@@ -1,8 +1,11 @@
 /* Generado por iosApp/tools/make_localizable.py: no editar a mano. */
 
 "%%@ vuelve a tu jardín" = "%%@ returns to your garden";
+"%%d cofres épicos" = "%%d epic chests";
+"%%d de 12 campanadas" = "%%d of 12 chimes";
 "%%d de 3 acertados" = "%%d of 3 correct";
 "%%d estrellas" = "%%d stars";
+"%%d monedas · %%d gemas" = "%%d coins · %%d gems";
 "%%d monedas · vidas %%d" = "%%d coins · lives %%d";
 "%%d s · puntos %%d" = "%%d s · points %%d";
 "+%%d monedas" = "+%%d coins";
@@ -35,6 +38,7 @@
 "ADORNOS" = "DECORATIONS";
 "Abajo" = "Down";
 "Abrir otro hueco" = "Open another slot";
+"Abrir regalo" = "Open gift";
 "Acertijo %%d" = "Puzzle %%d";
 "Acertijo %%d: un solo deslizamiento" = "Puzzle %%d: a single swipe";
 "Acertijos del día" = "Daily puzzles";
@@ -61,6 +65,7 @@
 "Automático" = "Automatic";
 "Automático: el de Noche de brujas en octubre y el clásico el resto del año." = "Automatic: the Halloween Night icon in October and the classic one the rest of the year.";
 "Ayudas" = "Helpers";
+"AÑO NUEVO %%d" = "NEW YEAR %%d";
 "Aún falta" = "Not yet";
 "Aún no has jugado ninguno." = "You haven't played any yet.";
 "Bahía Lunar" = "Moon Bay";
@@ -114,6 +119,7 @@
 "Cobra las tres para ganar un cofre, gemas y una ficha de intercambio." = "Claim all three to win a chest, gems and a trade token.";
 "Cobra tu casilla cada día. Si faltas, puedes recuperar un día perdido: el primero del mes es gratis y después cuesta %lld gemas." = "Claim your day every day. If you miss one you can recover it: the first one each month is free, then it costs %1$lld gems.";
 "Cobra tu casilla cada día. Si faltas, puedes recuperar un día perdido: el primero del mes es gratis y después cuesta %@ gemas." = "Claim your day every day. If you miss one you can recover it: the first one each month is free, then it costs %1$@ gems.";
+"Cobrar" = "Claim";
 "Cofre gratis" = "Free chest";
 "Cofres" = "Chests";
 "Colinas de Té" = "Tea Hills";
@@ -124,11 +130,14 @@
 "Compartir código" = "Share code";
 "Completa todo el álbum: skin Oro Real + %lld gemas" = "Complete the whole album: Royal Gold skin + %1$lld gems";
 "Completa todo el álbum: skin Oro Real + %@ gemas" = "Complete the whole album: Royal Gold skin + %1$@ gems";
+"Completa un reto diario" = "Complete a daily challenge";
 "Comprar sobre de esta serie" = "Buy a pack of this series";
 "Con %lld casillas cobradas ganas un cofre extra" = "Claim %1$lld days to win an extra chest";
 "Con %@ casillas cobradas ganas un cofre extra" = "Claim %1$@ days to win an extra chest";
 "Con reloj (las combinaciones dan tiempo)" = "With clock (merges give you time)";
 "Con tres semillas volvió el rumor del río. Los guardianes cuentan que hubo un Gran Silencio, y que cada uno guardó lo que pudo." = "With three seeds the river's murmur returned. The guardians say there was a Great Silence, and each one saved what they could.";
+"Consigue 10 estrellas" = "Earn 10 stars";
+"Consigue 25 estrellas" = "Earn 25 stars";
 "Contrarreloj" = "Time attack";
 "Copia de seguridad" = "Backup";
 "Copiar al portapapeles" = "Copy to clipboard";
@@ -147,6 +156,7 @@
 "Dibuja un tablero y compártelo con un código" = "Draw a board and share it with a code";
 "Dinamita" = "Dynamite";
 "Diseña tus propias fichas: acabado, colores, fondo y partículas." = "Design your own tiles: finish, colors, background and particles.";
+"Doce retos, como las doce uvas" = "Twelve goals, like the twelve grapes";
 "Dos islas" = "Two islands";
 "Duelo a distancia" = "Remote duel";
 "Día %lld recuperado" = "Day %1$lld recovered";
@@ -192,12 +202,14 @@
 "Faro Fantasma" = "Ghost Lighthouse";
 "Faro en la Bruma" = "Lighthouse in the Mist";
 "Farol" = "Lantern";
+"Feliz %%d" = "Happy %%d";
 "Ficha de intercambio" = "Trade token";
 "Fichas especiales, guardianes y una mejora tras cada tablero" = "Special tiles, guardians and an upgrade after every board";
 "Fin de la expedición" = "End of the expedition";
 "Fondo" = "Background";
 "Forma la ficha %%d" = "Make the %%d tile";
 "Forma la ficha %%d · %%d jugadas" = "Make the %%d tile · %%d moves";
+"Forma la ficha 256" = "Make the 256 tile";
 "Forma la ficha meta" = "Make the goal tile";
 "Forma un %%d en la estrella" = "Make a %%d on the star";
 "Foto" = "Photo";
@@ -207,10 +219,14 @@
 "GUARDAR" = "SAVE";
 "GUARDAR Y USAR" = "SAVE AND USE";
 "GUARDIANES QUE VOLVIERON" = "GUARDIANS WHO CAME BACK";
+"Gana 10 niveles" = "Win 10 levels";
+"Gana 20 niveles" = "Win 20 levels";
+"Gana 3 niveles" = "Win 3 levels";
 "Gana %lld niveles durante la fiesta: llevas %lld." = "Win %1$lld levels during the event: you have %2$lld.";
 "Gana %lld niveles durante la fiesta: llevas %@." = "Win %1$lld levels during the event: you have %2$@.";
 "Gana %@ niveles durante la fiesta: llevas %lld." = "Win %1$@ levels during the event: you have %2$lld.";
 "Gana %@ niveles durante la fiesta: llevas %@." = "Win %1$@ levels during the event: you have %2$@.";
+"Gana tu primer nivel" = "Win your first level";
 "Ganaste %lld monedas la semana pasada." = "You won %1$lld coins last week.";
 "Ganaste %@ monedas la semana pasada." = "You won %1$@ coins last week.";
 "Gemas" = "Gems";
@@ -257,15 +273,19 @@
 "Jugar este nivel" = "Play this level";
 "Jugar otra vez" = "Play again";
 "Jugaste limpio. Me quedo a regar." = "You played fair. I'll stay and water.";
+"Junta 100 parejas" = "Merge 100 pairs";
+"Junta 500 parejas" = "Merge 500 pairs";
 "LA HISTORIA" = "THE STORY";
 "LISTO" = "DONE";
 "LOGRO DESBLOQUEADO" = "ACHIEVEMENT UNLOCKED";
+"La campanada 12 regala la skin Nochevieja" = "Chime 12 gives you the New Year's Eve skin";
 "La ficha más alta · %%d jugadas" = "Highest tile · %%d moves";
 "La ficha que termina en un portal sale por el otro" = "A tile that lands on a portal comes out the other one";
 "La noche de los faroles" = "The night of the lanterns";
 "La primera semilla" = "The first seed";
 "La próxima partida te echo una mano." = "I'll give you a hand next game.";
 "Lanzar un reto" = "Start a challenge";
+"Las 12 campanadas" = "The 12 chimes";
 "Las estrellas de tu mapa lo hacen crecer" = "The stars from your map make it grow";
 "Leer código" = "Read code";
 "Leer el tablero" = "Read the board";
@@ -280,6 +300,7 @@
 "Llevas +%lld monedas extra hoy" = "You have +%1$lld extra coins today";
 "Llevas +%@ monedas extra hoy" = "You have +%1$@ extra coins today";
 "Lo que encuentre es nuestro. Mayormente." = "Whatever I find is ours. Mostly.";
+"Logra 3 estrellas en 3 niveles" = "Get 3 stars on 3 levels";
 "Logros" = "Achievements";
 "Los guardianes que venciste viven aquí" = "The guardians you beat live here";
 "Los huecos cortan el camino de las fichas" = "Gaps block the tiles' path";
@@ -504,6 +525,7 @@
 "Tengo un código" = "I have a code";
 "Tienda" = "Shop";
 "Tienen que valer lo mismo" = "They must have the same value";
+"Tienes %%d premios esperando" = "%%d prizes waiting for you";
 "Tienes %lld de esencia. Las repetidas se reciclan en esencia." = "You have %1$lld essence. Duplicates recycle into essence.";
 "Tienes %@ de esencia. Las repetidas se reciclan en esencia." = "You have %1$@ essence. Duplicates recycle into essence.";
 "Tienes un solo movimiento. Solo una dirección lo consigue." = "You only get one move. Only one direction does it.";
@@ -527,6 +549,7 @@
 "Tu nombre, avatar, nivel, prestigio y estrellas de hoy" = "Your name, avatar, level, prestige and today's stars";
 "Tu primer cofre de hoy trae una carta extra de esta serie" = "Your first chest today brings an extra card from this series";
 "Tu progreso vive solo en este iPhone. Guarda una copia (en Notas, WhatsApp, correo…) y pégala si reinstalas la app." = "Your progress lives only on this iPhone. Save a copy (in Notes, WhatsApp, email…) and paste it if you reinstall the app.";
+"Tu regalo: %%d monedas, %%d gemas y un cofre épico" = "Your gift: %%d coins, %%d gems and an epic chest";
 "Tu tarjeta" = "Your card";
 "Tumbas de Momias" = "Mummy Tombs";
 "Tus cofres" = "Your chests";
@@ -544,6 +567,7 @@
 "VIP: gratis, sin anuncio" = "VIP: free, no ad";
 "VIP: gratis, sin anuncio." = "VIP: free, no ad";
 "Valle de Lavanda" = "Lavender Valley";
+"Vence a un jefe" = "Defeat a boss";
 "Vence guardianes en la Expedición para traerlos." = "Beat guardians in the Expedition to bring them back.";
 "Vender comunes" = "Sell commons";
 "Ver logros" = "See achievements";

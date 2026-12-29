@@ -163,6 +163,7 @@ class MetaSession {
 
         val bonus = ret.onGameFinished(won = true, dailyChallenge = daily)
         ret.onStars(st)
+        newYearWin(st, merges, maxTile, daily, spec?.kind?.name == "BOSS")
         if (daily) ret.onDailyChallengeCompleted()
         ret.onTileReached(maxTile)
         ret.addWeekly(com.korkoor.pardos.domain.retention.WeeklyType.MERGE_PAIRS, merges)
@@ -888,6 +889,60 @@ class MetaSession {
         wallet.grantBanner(com.korkoor.pardos.domain.level.WeeklyBoss.bannerFor(week))
         wallet.addCoins(com.korkoor.pardos.domain.level.WeeklyBoss.REWARD_COINS)
         return ok("coins" to com.korkoor.pardos.domain.level.WeeklyBoss.REWARD_COINS)
+    }
+
+    // ------------------------------------------------------------------ año nuevo: las 12 campanadas
+
+    private val newYearOn: Boolean get() = com.korkoor.pardos.domain.events.NewYear.isWindow(clock.today)
+    private fun nyKey(name: String) = "ny_${com.korkoor.pardos.domain.events.NewYear.celebratedYear(clock.today)}_$name"
+
+    private fun newYearProgress() = com.korkoor.pardos.domain.events.NewYear.Progress(
+        wins = store.int(nyKey("wins")), stars = store.int(nyKey("stars")), perfects = store.int(nyKey("perfects")),
+        merges = store.int(nyKey("merges")), maxTile = store.int(nyKey("maxTile")), dailies = store.int(nyKey("dailies")),
+        bosses = store.int(nyKey("bosses"))
+    )
+
+    private fun newYearWin(stars: Int, merges: Int, maxTile: Int, daily: Boolean, boss: Boolean) {
+        if (!newYearOn) return
+        val p = newYearProgress().afterWin(stars, merges, maxTile, daily, boss)
+        listOf("wins" to p.wins, "stars" to p.stars, "perfects" to p.perfects, "merges" to p.merges,
+            "maxTile" to p.maxTile, "dailies" to p.dailies, "bosses" to p.bosses).forEach { store.setInt(nyKey(it.first), it.second) }
+    }
+
+    /** Estado de la fiesta: solo está activa del 29 de diciembre al 10 de enero. */
+    fun newYear(): String {
+        if (!newYearOn) return obj("active" to false)
+        val ny = com.korkoor.pardos.domain.events.NewYear
+        val p = newYearProgress()
+        val bells = ny.bells.map {
+            Raw(obj("number" to it.number, "title" to it.title, "value" to it.value(p), "target" to it.target, "coins" to it.coins,
+                "gems" to it.gems, "chests" to it.epicChests, "done" to it.done(p), "claimed" to store.bool(nyKey("bell${it.number}"))))
+        }
+        return obj("active" to true, "year" to ny.celebratedYear(clock.today), "giftClaimed" to store.bool(nyKey("gift")),
+            "giftCoins" to ny.giftCoins(clock.today), "giftGems" to ny.GIFT_GEMS, "bells" to bells)
+    }
+
+    /** Cobra una campanada cumplida; la número 12 regala además la skin Nochevieja. */
+    fun newYearClaim(number: Int): String {
+        val ny = com.korkoor.pardos.domain.events.NewYear
+        val bell = ny.bells.firstOrNull { it.number == number } ?: return no("")
+        if (!newYearOn || store.bool(nyKey("bell$number")) || !bell.done(newYearProgress())) return no("")
+        store.setBool(nyKey("bell$number"), true)
+        wallet.addCoins(bell.coins)
+        wallet.addGems(bell.gems)
+        if (bell.epicChests > 0) col.addChests(ChestType.EPIC, bell.epicChests)
+        if (number == ny.bells.size) wallet.grantSkin(com.korkoor.pardos.domain.shop.TileSkin.NEWYEAR)
+        return ok("coins" to bell.coins, "gems" to bell.gems)
+    }
+
+    fun newYearGift(): String {
+        val ny = com.korkoor.pardos.domain.events.NewYear
+        if (!newYearOn || store.bool(nyKey("gift"))) return no("")
+        store.setBool(nyKey("gift"), true)
+        wallet.addCoins(ny.giftCoins(clock.today))
+        wallet.addGems(ny.GIFT_GEMS)
+        col.addChests(ChestType.EPIC, ny.GIFT_EPIC_CHESTS)
+        return ok("coins" to ny.giftCoins(clock.today), "gems" to ny.GIFT_GEMS)
     }
 
     private fun offerLines(c: com.korkoor.pardos.domain.shop.OfferContents): List<String> = buildList {

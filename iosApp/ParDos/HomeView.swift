@@ -13,6 +13,7 @@ struct HomeView: View {
                 profileCard
                 playButton
                 dailyCard
+                NewYearCard()
                 WeeklyBossCard()
                 PantheonCard()
                 ModesCard()
