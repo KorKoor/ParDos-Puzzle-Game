@@ -78,11 +78,14 @@ private class ExpeditionStore(context: Context) {
         set(v) = prefs.edit().putInt("best", v).apply()
 }
 
+/** Fuera de la composición: al girar el teléfono el menú cambia de diseño y la expedición debe seguir abierta. */
+private object ExpeditionUi { val open = mutableStateOf(false) }
+
 /** Tarjeta del menú que abre la expedición. */
 @Composable
 fun ExpeditionCard(onChanged: () -> Unit) {
     val context = LocalContext.current
-    var open by remember { mutableStateOf(false) }
+    var open by ExpeditionUi.open
     val store = remember { ExpeditionStore(context) }
     val running = remember(open) { store.load() }
     val best = remember(open) { store.best }

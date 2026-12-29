@@ -65,7 +65,7 @@ object Expedition {
     private fun rng(s: ExpeditionState, salt: Int) = Random(s.seed * 31 + s.stage * 100_003 + s.moves * 257 + s.nextId * 17 + salt)
 
     fun start(seed: Int): ExpeditionState = setupStage(
-        ExpeditionState(seed, 1, emptyList(), emptyMap(), 0, 0, 1, 0, 0, 0, 0, ExStatus.PLAYING, emptyList(), 1), 1
+        ExpeditionState(seed, 1, emptyList(), emptyMap(), 0, 1, 1, 0, 0, 0, 0, ExStatus.PLAYING, emptyList(), 1), 1
     )
 
     private fun setupStage(s: ExpeditionState, stage: Int): ExpeditionState {

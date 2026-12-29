@@ -343,7 +343,9 @@ fun ComebackDialog(gift: ComebackGift, daysAway: Int, onDismiss: () -> Unit) {
         Text("¡Te extrañábamos!", fontSize = 22.sp, fontWeight = FontWeight.Black, color = Navy)
         Text("Pasaron $daysAway días. Esto es para ti:", fontSize = 12.sp, color = InkSecondary)
         Spacer(Modifier.height(14.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+        // Si no caben en una línea, bajan a la siguiente en vez de cortarse
+        @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+        androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             RewardChip(Icons.Rounded.MonetizationOn, "+${gift.coins}", Gold)
             RewardChip(Icons.Rounded.Inventory2, chestName(gift.chest), chestColor(gift.chest))
             if (gift.freezes > 0) RewardChip(Icons.Rounded.Shield, "Escudo", Sage)

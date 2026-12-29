@@ -35,6 +35,8 @@ fun RetentionSection(
     var leagueResult by remember { mutableStateOf<LeagueResult?>(null) }
     var repairStreak by remember { mutableStateOf<Int?>(null) }
     var showWhatsNew by remember { mutableStateOf(false) }
+    // Quien vuelve tras mucho tiempo no recibe una ventana tras otra: el resto de avisos espera o se omite
+    var returning by remember { mutableStateOf(false) }
     var showPrimer by remember { mutableStateOf(false) }
     var showHalloween by remember { mutableStateOf(false) }
     var unlockedSkins by remember { mutableStateOf<List<com.korkoor.pardos.domain.shop.TileSkin>>(emptyList()) }
@@ -88,8 +90,8 @@ fun RetentionSection(
 
     Column(modifier = modifier) {
         com.korkoor.pardos.ui.newyear.NewYearCard(
-            allowGift = !suppress && !showWhatsNew && !showPrimer && checkIn?.comeback == null && repairStreak == null &&
-                levelRewards.isEmpty() && leagueResult == null && unlockedSkins.isEmpty(),
+            allowGift = !suppress && checkIn?.comeback == null && repairStreak == null && leagueResult == null &&
+                (returning || (!showWhatsNew && !showPrimer && levelRewards.isEmpty() && unlockedSkins.isEmpty())),
             onChanged = onProfileChanged)
         com.korkoor.pardos.ui.expedition.ExpeditionCard(onChanged = onProfileChanged)
         TodayStrip(
@@ -105,11 +107,11 @@ fun RetentionSection(
         val ci = checkIn
         when {
             repairStreak != null -> StreakRepairDialog(repairStreak!!) { repairStreak = null; onProfileChanged() }
-            ci?.comeback != null -> ComebackDialog(ci.comeback, ci.daysAway) { checkIn = null }
-            levelRewards.isNotEmpty() -> LevelUpDialog(levelRewards) { levelRewards = emptyList() }
+            ci?.comeback != null -> ComebackDialog(ci.comeback, ci.daysAway) { returning = true; checkIn = null }
+            levelRewards.isNotEmpty() && !returning -> LevelUpDialog(levelRewards) { levelRewards = emptyList() }
             leagueResult != null -> LeagueResultDialog(leagueResult!!) { retention.claimLeagueResult(); leagueResult = null }
-            unlockedSkins.isNotEmpty() -> SkinUnlockedDialog(unlockedSkins) { unlockedSkins = emptyList() }
-            showPrimer && !showWhatsNew -> NotificationPrimerDialog(
+            unlockedSkins.isNotEmpty() && !returning -> SkinUnlockedDialog(unlockedSkins) { unlockedSkins = emptyList() }
+            showPrimer && !showWhatsNew && !returning -> NotificationPrimerDialog(
                 onAccept = {
                     showPrimer = false
                     markPrimerAsked(context)
@@ -132,7 +134,7 @@ fun RetentionSection(
                     onDismiss = seen
                 )
             }
-            showWhatsNew -> WhatsNewDialog {
+            showWhatsNew && !returning -> WhatsNewDialog {
                 showWhatsNew = false
                 val v = androidx.core.content.pm.PackageInfoCompat.getLongVersionCode(context.packageManager.getPackageInfo(context.packageName, 0)).toInt()
                 context.getSharedPreferences("pardos_settings", android.content.Context.MODE_PRIVATE).edit().putInt("whats_new_seen", v).apply()
