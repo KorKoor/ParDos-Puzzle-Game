@@ -857,8 +857,8 @@
 "Giros de hoy: {0} gratis · {1} con anuncio": "Today's spins: {0} free · {1} with ad",
 "Cofre": "Chest",
 "Efecto {0}": "{0} effect",
-"VIP: +{0} puntos sin anuncio · te quedan {1} hoy": "VIP: +{0} points without ads · {1} left today",
-"+{0} puntos viendo un anuncio · te quedan {1} hoy": "+{0} points by watching an ad · {1} left today",
+"VIP: +{0} puntos sin anuncio · te quedan {1} hoy": "VIP: +{0} points with no ad · {1} left today",
+"+{0} puntos viendo un anuncio · te quedan {1} hoy": "+{0} points for watching an ad · {1} left today",
 "+{0} puntos del pase": "+{0} pass points",
 "RECOMPENSAS": "REWARDS",
 "¡Premio del nivel {0} reclamado!": "Level {0} reward claimed!",
@@ -2964,5 +2964,6 @@
 "Mañana hay tres nuevos.": "Three new ones tomorrow.",
 "Acertijos del día, contrarreloj, relax y tableros con forma.": "Daily puzzles, time attack, relax and shaped boards.",
 "Racha: {0}": "Streak: {0}",
-"🔥 Racha: {0}": "🔥 Streak: {0}"
+"🔥 Racha: {0}": "🔥 Streak: {0}",
+"Ver un anuncio corto · te quedan {0} hoy": "Watch a short ad · {0} left today"
 }
