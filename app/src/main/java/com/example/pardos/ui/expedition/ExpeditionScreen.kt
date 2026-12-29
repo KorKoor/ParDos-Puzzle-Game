@@ -55,7 +55,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.korkoor.pardos.audio.GameAudio
+import com.korkoor.pardos.audio.Sfx
 import com.korkoor.pardos.data.local.EconomyManager
+import com.korkoor.pardos.ui.art.ArtImage
 import com.korkoor.pardos.domain.expedition.ExKind
 import com.korkoor.pardos.domain.expedition.ExStatus
 import com.korkoor.pardos.domain.expedition.ExTile
@@ -66,6 +69,24 @@ import com.korkoor.pardos.domain.logic.Direction
 private val Deep = Color(0xFF14102E)
 private val DeepSoft = Color(0xFF2C2356)
 private val Gilt = Color(0xFFF1C95A)
+
+/** Cara de cada guardián: uno de los animales ilustrados del juego, siempre el mismo para el mismo nombre. */
+private val GuardianFaces = listOf("OWL", "DRAGON", "WOLF", "BAT", "GHOST", "PHOENIX", "LION", "FOX", "RACCOON", "TIGER", "PUMPKIN", "ROBOT", "ALIEN", "BEAR", "TURTLE", "CAT")
+fun guardianArt(name: String): String = "animal." + GuardianFaces[name.hashCode().mod(GuardianFaces.size)]
+
+/** Sonidos de una jugada: el roce, el arpegio de las fusiones, las explosiones, el hielo y el final del tablero. */
+private fun playMove(dir: Direction, before: ExpeditionState, after: ExpeditionState) {
+    GameAudio.swipe(dir)
+    val merged = after.tiles.filter { it.merged }.map { it.value }
+    GameAudio.merges(merged, merged.size)
+    if (after.tiles.count { it.kind == ExKind.BOMB } < before.tiles.count { it.kind == ExKind.BOMB }) GameAudio.play(Sfx.BOARD_CLEAR)
+    if (after.tiles.count { it.kind == ExKind.ICE } > before.tiles.count { it.kind == ExKind.ICE }) GameAudio.play(Sfx.FREEZE)
+    when (after.status) {
+        ExStatus.CHOOSING -> GameAudio.playLater(if (before.isBoss) Sfx.BOSS_WIN else Sfx.WIN, 180)
+        ExStatus.LOST -> GameAudio.playLater(Sfx.FAIL, 180)
+        else -> Unit
+    }
+}
 
 /** Guarda la expedición en curso (sobrevive a cerrar la app) y el récord. */
 private class ExpeditionStore(context: Context) {
@@ -99,7 +120,7 @@ fun ExpeditionCard(onChanged: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically
     ) {
         Box(Modifier.size(46.dp).clip(RoundedCornerShape(14.dp)).background(Gilt), contentAlignment = Alignment.Center) {
-            Text("★", fontSize = 24.sp, color = Deep)
+            ArtImage("cozy.star", Modifier.size(34.dp))
         }
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
@@ -144,6 +165,7 @@ private fun ExpeditionScreen(onClose: () -> Unit) {
             history = (history + state).takeLast(12)
             if (next.tiles.any { it.merged } || next.status != ExStatus.PLAYING) haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
             if (next.stage != state.stage || next.status != ExStatus.PLAYING) history = emptyList()
+            playMove(dir, state, next)
             state = next
         }
     }
@@ -156,9 +178,11 @@ private fun ExpeditionScreen(onClose: () -> Unit) {
                 ExButton("Deshacer (${state.undos})", state.undos > 0 && history.isNotEmpty() && state.status == ExStatus.PLAYING, Modifier.weight(1f)) {
                     val previous = history.last()
                     history = history.dropLast(1)
+                    GameAudio.play(Sfx.UNDO)
                     state = previous.copy(undos = state.undos - 1)
                 }
                 ExButton("Escoba (${state.brooms})", state.brooms > 0 && state.status == ExStatus.PLAYING, Modifier.weight(1f)) {
+                    GameAudio.play(Sfx.HAMMER)
                     state = Expedition.broom(state)
                 }
             }
@@ -177,7 +201,7 @@ private fun ExpeditionScreen(onClose: () -> Unit) {
             Column(Modifier.fillMaxSize().padding(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 header()
                 board(Modifier.weight(1f).fillMaxWidth())
-                Text("Comodín ★ duplica · Bomba ● limpia (respeta tu ficha mayor) · El hielo se derrite fusionando al lado", fontSize = 11.sp, color = Color.White.copy(alpha = 0.55f), textAlign = TextAlign.Center)
+                Text("El comodín duplica · La bomba limpia (respeta tu ficha mayor) · El hielo se derrite fusionando al lado", fontSize = 11.sp, color = Color.White.copy(alpha = 0.55f), textAlign = TextAlign.Center)
                 Spacer(Modifier.height(8.dp))
                 controls()
             }
@@ -191,7 +215,12 @@ private fun ExpeditionScreen(onClose: () -> Unit) {
                 val shape = RoundedCornerShape(18.dp)
                 Column(
                     Modifier.fillMaxWidth().padding(vertical = 5.dp).clip(shape).background(Color.White.copy(alpha = 0.1f))
-                        .border(1.dp, Gilt.copy(alpha = 0.5f), shape).clickable { state = Expedition.choose(state, perk) }.padding(14.dp)
+                        .border(1.dp, Gilt.copy(alpha = 0.5f), shape).clickable {
+                            GameAudio.play(Sfx.CLAIM)
+                            val next = Expedition.choose(state, perk)
+                            if (next.isBoss) GameAudio.playLater(Sfx.BOSS_INTRO, 250)
+                            state = next
+                        }.padding(14.dp)
                 ) {
                     Text(perk.title + if (state.level(perk) > 0) "  nv ${state.level(perk) + 1}" else "", fontSize = 16.sp, fontWeight = FontWeight.Black, color = Color.White)
                     Text(perk.detail, fontSize = 12.sp, color = Color.White.copy(alpha = 0.7f))
@@ -224,12 +253,21 @@ private fun ExHeader(s: ExpeditionState, onClose: () -> Unit) {
                 Text("‹", fontSize = 26.sp, color = Color.White)
             }
             Spacer(Modifier.width(12.dp))
+            if (s.isBoss) {
+                Box(Modifier.size(48.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.12f)).border(1.5.dp, Gilt, CircleShape), contentAlignment = Alignment.Center) {
+                    ArtImage(guardianArt(s.guardian), Modifier.size(40.dp))
+                }
+                Spacer(Modifier.width(10.dp))
+            }
             Column(Modifier.weight(1f)) {
                 Text("TABLERO ${s.stage}", fontSize = 11.sp, fontWeight = FontWeight.Black, color = Gilt, letterSpacing = 2.sp)
                 Text(if (s.isBoss) s.guardian else "Forma la ficha ${s.target}", fontSize = 20.sp, fontWeight = FontWeight.Black, color = Color.White, maxLines = 1)
             }
             Column(horizontalAlignment = Alignment.End) {
-                Text("♥ ${s.lives}", fontSize = 15.sp, fontWeight = FontWeight.Black, color = Color(0xFFFF7A9C))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    ArtImage("cozy.heart", Modifier.size(20.dp))
+                    Text(" ${s.lives}", fontSize = 15.sp, fontWeight = FontWeight.Black, color = Color(0xFFFF7A9C))
+                }
                 Text("${Expedition.payout(s)} monedas", fontSize = 11.sp, color = Color.White.copy(alpha = 0.65f))
             }
         }
@@ -309,25 +347,28 @@ private fun ExTileView(tile: ExTile, size: Dp, modifier: Modifier) {
         }
     }
     val dark = tile.kind == ExKind.ICE || tile.kind == ExKind.WILD || (tile.kind == ExKind.NORMAL && tile.value <= 4)
-    val text = when (tile.kind) {
-        ExKind.WILD -> "★"
-        ExKind.BOMB -> "●"
-        else -> "${tile.value}"
-    }
     val shape = RoundedCornerShape(16.dp)
+    val text = "${tile.value}"
     Box(
         modifier.size(size).scale(pop).shadow(if (tile.merged) 10.dp else 3.dp, shape).clip(shape)
             .background(Brush.verticalGradient(listOf(top, bottom)))
             .border(if (tile.kind == ExKind.ICE) 3.dp else 1.dp, Color.White.copy(alpha = if (tile.kind == ExKind.ICE) 0.9f else 0.35f), shape),
         contentAlignment = Alignment.Center
     ) {
-        Text(
-            text,
-            fontSize = (size.value * (if (text.length >= 4) 0.28f else if (text.length == 3) 0.34f else 0.42f)).sp,
-            fontWeight = FontWeight.Black,
-            color = if (dark) Color(0xFF4A3520) else Color.White,
-            maxLines = 1
-        )
+        when (tile.kind) {
+            ExKind.WILD -> ArtImage("cozy.star", Modifier.size(size * 0.72f))
+            ExKind.BOMB -> ArtImage("mega.bomb", Modifier.size(size * 0.84f))
+            else -> {
+                Text(
+                    text,
+                    fontSize = (size.value * (if (text.length >= 4) 0.28f else if (text.length == 3) 0.34f else 0.42f)).sp,
+                    fontWeight = FontWeight.Black,
+                    color = if (dark) Color(0xFF4A3520) else Color.White,
+                    maxLines = 1
+                )
+                if (tile.kind == ExKind.ICE) ArtImage("mega.ice", Modifier.size(size))
+            }
+        }
     }
 }
 

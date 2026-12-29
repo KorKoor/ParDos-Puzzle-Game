@@ -6,6 +6,8 @@ plugins {
 }
 
 android {
+    // Las ilustraciones propias se comparten con el iPhone (una sola copia en el repositorio)
+    sourceSets.getByName("main").assets.srcDir("../iosApp/ParDos/Art")
     namespace = "com.korkoor.pardos"
     compileSdk = 36
 

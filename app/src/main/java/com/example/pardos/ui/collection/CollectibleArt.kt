@@ -1,5 +1,6 @@
 package com.korkoor.pardos.ui.collection
 
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -47,15 +48,6 @@ import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.random.Random
 
-/** El emoji de la pieza si este teléfono sabe dibujarlo; si no (teléfonos antiguos), el de su serie. */
-private val glyphCache = HashMap<String, Boolean>()
-
-private fun supportsGlyph(g: String): Boolean = glyphCache.getOrPut(g) {
-    try { android.graphics.Paint().hasGlyph(g) } catch (e: Throwable) { true }
-}
-
-fun glyphOf(c: Collectible): String = if (supportsGlyph(c.glyph)) c.glyph else c.series.glyph
-
 private fun Long.c() = Color(this)
 
 /** Colores del marco de cada rareza. */
@@ -83,7 +75,6 @@ fun CollectibleCard(
     animate: Boolean = true
 ) {
     val clock = LocalCozyClock.current
-    val glyph = remember(c.id) { glyphOf(c) }
     val series = c.series
     val tint = remember(c.id) { ((c.number * 37 + c.series.ordinal * 11) % 100) / 100f }
     val top = remember(c.id) { lerp(series.top.c(), series.accent.c(), 0.10f + tint * 0.22f) }
@@ -126,25 +117,13 @@ fun CollectibleCard(
                     }
                 }
             }
-            // emoji (o silueta)
-            val emojiSize = (wDp.value * 0.5f).sp
+            // ilustración propia de la pieza (o su silueta misteriosa)
             Box(Modifier.fillMaxSize().padding(bottom = (if (showName) wDp * 0.22f else wDp * 0.04f)), contentAlignment = Alignment.Center) {
-                if (owned) {
-                    Text(glyph, fontSize = emojiSize, textAlign = TextAlign.Center)
-                } else {
-                    Text(
-                        glyph, fontSize = emojiSize, textAlign = TextAlign.Center,
-                        modifier = Modifier.drawWithContent {
-                            drawIntoCanvas { canvas ->
-                                val paint = Paint().apply { colorFilter = ColorFilter.tint(Color(0xFF14172A), BlendMode.SrcIn) }
-                                canvas.saveLayer(androidx.compose.ui.geometry.Rect(Offset.Zero, size), paint)
-                                drawContent()
-                                canvas.restore()
-                            }
-                        }
-                    )
-                    Text("?", fontSize = (wDp.value * 0.2f).sp, fontWeight = FontWeight.Black, color = Color.White.copy(alpha = 0.55f))
-                }
+                com.korkoor.pardos.ui.art.ArtImage(
+                    "piece.${c.id}", Modifier.size(wDp * 0.66f),
+                    silhouette = if (owned) null else Color(0xFF14172A)
+                )
+                if (!owned) Text("?", fontSize = (wDp.value * 0.2f).sp, fontWeight = FontWeight.Black, color = Color.White.copy(alpha = 0.55f))
             }
             // nombre
             if (showName) {

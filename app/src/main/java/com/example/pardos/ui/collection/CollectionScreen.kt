@@ -441,7 +441,7 @@ private fun HintsCard(
     val first = hints.first()
     Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(Color.White).border(2.dp, Gold.copy(alpha = 0.6f), RoundedCornerShape(24.dp)).padding(14.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(first.series.glyph, fontSize = 26.sp)
+            com.korkoor.pardos.ui.art.ArtImage("piece.${first.series.id}_10", Modifier.size(34.dp))
             Spacer(Modifier.width(10.dp))
             Column(Modifier.weight(1f)) {
                 Text(
@@ -541,7 +541,7 @@ private fun SeriesBlock(
                 Box(
                     Modifier.size(46.dp).clip(CircleShape).background(Brush.verticalGradient(listOf(Color(series.top), Color(series.bottom)))).border(2.dp, accent.copy(alpha = 0.6f), CircleShape),
                     contentAlignment = Alignment.Center
-                ) { Text(series.glyph, fontSize = 22.sp) }
+                ) { com.korkoor.pardos.ui.art.ArtImage("piece.${series.id}_10", Modifier.size(32.dp)) }
                 Spacer(Modifier.width(10.dp))
                 Column(Modifier.weight(1f)) {
                     Text(series.nameEs, fontSize = 15.sp, fontWeight = FontWeight.Black, color = Navy)
@@ -601,7 +601,7 @@ private fun SparesTab(copies: Map<String, Int>, sellTenths: Int, onPick: (Collec
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         if (spares.isEmpty()) {
             Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Color.White).padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                Text("🗂️", fontSize = 34.sp)
+                com.korkoor.pardos.ui.art.ArtImage("cozy.chest", Modifier.size(48.dp))
                 Text("Aún no tienes repetidas", fontSize = 15.sp, fontWeight = FontWeight.Black, color = Navy, modifier = Modifier.padding(top = 6.dp))
                 Text(
                     "Cuando un cofre te dé una carta que ya tienes, se guarda aquí. Podrás venderla por monedas, reciclarla en esencia o cambiarla con un amigo por una que te falte.",
@@ -743,7 +743,9 @@ private fun TradeTab(
             outgoing.forEach { o ->
                 val give = CollectibleCatalog.byId(o.give); val want = CollectibleCatalog.byId(o.want)
                 Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Color.White).padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text("${give?.glyph ?: "?"} → ${want?.glyph ?: "?"}", fontSize = 22.sp)
+                    com.korkoor.pardos.ui.art.ArtImage("piece.${give?.id}", Modifier.size(30.dp))
+                    Text("→", fontSize = 14.sp, color = InkTertiary, modifier = Modifier.padding(horizontal = 3.dp))
+                    com.korkoor.pardos.ui.art.ArtImage("piece.${want?.id}", Modifier.size(30.dp))
                     Spacer(Modifier.width(10.dp))
                     Column(Modifier.weight(1f)) {
                         Text("${give?.nameEs} por ${want?.nameEs}", fontSize = 12.sp, fontWeight = FontWeight.Black, color = Navy, maxLines = 1)
@@ -839,7 +841,7 @@ private fun CollectibleDialog(
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(rarityName(c.rarity).uppercase(), fontSize = 10.sp, fontWeight = FontWeight.Black, color = color, letterSpacing = 1.5.sp)
                 Text("·", color = InkTertiary)
-                Text("${c.series.glyph} ${c.series.nameEs}  #${c.number}", fontSize = 11.sp, color = InkSecondary)
+                Text("${c.series.nameEs}  #${c.number}", fontSize = 11.sp, color = InkSecondary)
             }
             if (owned) {
                 Text(c.descEs, fontSize = 12.5.sp, fontStyle = androidx.compose.ui.text.font.FontStyle.Italic, color = Navy.copy(alpha = 0.75f), textAlign = TextAlign.Center, lineHeight = 17.sp, modifier = Modifier.padding(top = 6.dp))

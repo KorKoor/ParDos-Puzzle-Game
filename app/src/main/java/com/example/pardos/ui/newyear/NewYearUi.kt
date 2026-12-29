@@ -150,7 +150,11 @@ private fun NewYearGiftDialog(store: NewYearStore, onDone: () -> Unit) {
             fontSize = 13.sp, color = InkSecondary, textAlign = TextAlign.Center
         )
         Spacer(Modifier.height(16.dp))
-        DialogButton("Recibir mi regalo", GiltDeep) { store.claimGift(); onDone() }
+        DialogButton("Recibir mi regalo", GiltDeep) {
+            store.claimGift()
+            com.korkoor.pardos.audio.GameAudio.play(com.korkoor.pardos.audio.Sfx.WIN_BIG)
+            onDone()
+        }
     }
 }
 
@@ -169,14 +173,20 @@ private fun TwelveBellsDialog(store: NewYearStore, onClaim: () -> Unit, onDismis
                 Row(
                     Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp))
                         .background(if (ready) Gilt.copy(alpha = 0.22f) else Navy.copy(alpha = 0.05f))
-                        .clickable(enabled = ready) { if (store.claim(bell.number)) { version++; onClaim() } }
+                        .clickable(enabled = ready) { if (store.claim(bell.number)) {
+                            com.korkoor.pardos.audio.GameAudio.play(if (bell.number == 12) com.korkoor.pardos.audio.Sfx.WIN_BIG else com.korkoor.pardos.audio.Sfx.CLAIM)
+                            version++; onClaim()
+                        } }
                         .padding(10.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Box(
                         Modifier.size(34.dp).clip(CircleShape).background(if (claimed) GiltDeep else if (ready) Gilt else Navy.copy(alpha = 0.12f)),
                         contentAlignment = Alignment.Center
-                    ) { Text(if (claimed) "✓" else "${bell.number}", fontSize = 13.sp, fontWeight = FontWeight.Black, color = if (claimed || ready) Color.White else Navy) }
+                    ) {
+                        if (claimed) com.korkoor.pardos.ui.art.ArtImage("cozy.star", Modifier.size(26.dp))
+                        else Text("${bell.number}", fontSize = 13.sp, fontWeight = FontWeight.Black, color = if (ready) Color.White else Navy)
+                    }
                     Spacer(Modifier.width(10.dp))
                     Column(Modifier.weight(1f)) {
                         Text(bell.title, fontSize = 13.sp, fontWeight = FontWeight.Black, color = Navy)
