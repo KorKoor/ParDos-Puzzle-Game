@@ -62,6 +62,7 @@ import com.korkoor.pardos.data.local.GardenStore
 import com.korkoor.pardos.domain.garden.Garden
 import com.korkoor.pardos.domain.level.Guardians
 import com.korkoor.pardos.ui.art.ArtImage
+import com.korkoor.pardos.ui.board.SpecialBoard
 import com.korkoor.pardos.domain.expedition.ExKind
 import com.korkoor.pardos.domain.expedition.ExStatus
 import com.korkoor.pardos.domain.expedition.ExTile
@@ -80,6 +81,7 @@ private fun playMove(dir: Direction, before: ExpeditionState, after: ExpeditionS
     GameAudio.merges(merged, merged.size)
     if (after.tiles.count { it.kind == ExKind.BOMB } < before.tiles.count { it.kind == ExKind.BOMB }) GameAudio.play(Sfx.BOARD_CLEAR)
     if (after.tiles.count { it.kind == ExKind.ICE } > before.tiles.count { it.kind == ExKind.ICE }) GameAudio.play(Sfx.FREEZE)
+    else if (before.isBoss && after.moves % Expedition.ATTACK_EVERY == 0) GameAudio.play(Sfx.BOSS_PHASE)
     when (after.status) {
         ExStatus.CHOOSING -> GameAudio.playLater(if (before.isBoss) Sfx.BOSS_WIN else Sfx.WIN, 180)
         ExStatus.LOST -> GameAudio.playLater(Sfx.FAIL, 180)
@@ -202,7 +204,7 @@ private fun ExpeditionScreen(onClose: () -> Unit) {
         }
         val board: @Composable (Modifier) -> Unit = { modifier ->
             BoxWithConstraints(modifier, contentAlignment = Alignment.Center) {
-                ExBoard(state, minOf(maxWidth, maxHeight, 520.dp), ::swipe)
+                SpecialBoard(state.tiles, minOf(maxWidth, maxHeight, 520.dp), portals = Expedition.portalsOf(state), fog = state.fog > 0, onSwipe = ::swipe)
             }
         }
         if (wide) {
@@ -214,7 +216,7 @@ private fun ExpeditionScreen(onClose: () -> Unit) {
             Column(Modifier.fillMaxSize().padding(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 header()
                 board(Modifier.weight(1f).fillMaxWidth())
-                Text("El comodín duplica · La bomba limpia (respeta tu ficha mayor) · El hielo se derrite fusionando al lado", fontSize = 11.sp, color = Color.White.copy(alpha = 0.55f), textAlign = TextAlign.Center)
+                Text("Comodín: duplica · Bomba: limpia · Imán: atrae a su pareja · Fantasma: atraviesa · Hielo, cadena y roca: fusiona al lado", fontSize = 11.sp, color = Color.White.copy(alpha = 0.55f), textAlign = TextAlign.Center)
                 Spacer(Modifier.height(8.dp))
                 controls()
             }
@@ -298,7 +300,7 @@ private fun ExHeader(s: ExpeditionState, onClose: () -> Unit) {
                 Box(Modifier.fillMaxWidth(life.coerceIn(0f, 1f)).fillMaxHeight().background(Brush.horizontalGradient(listOf(Color(0xFFFF5A6E), Color(0xFFFFA23A)))))
             }
             Text(
-                "Vida ${s.bossHp}/${s.bossMax} · congela una ficha en ${Expedition.ATTACK_EVERY - s.moves % Expedition.ATTACK_EVERY} jugadas",
+                "Vida ${s.bossHp}/${s.bossMax} · ${Expedition.nextAttack(s).title} en ${Expedition.ATTACK_EVERY - s.moves % Expedition.ATTACK_EVERY} jugadas",
                 fontSize = 11.sp, color = Color.White.copy(alpha = 0.7f)
             )
         }
@@ -306,94 +308,7 @@ private fun ExHeader(s: ExpeditionState, onClose: () -> Unit) {
 }
 
 @Composable
-private fun ExBoard(state: ExpeditionState, side: Dp, onSwipe: (Direction) -> Unit) {
-    val gap = 8.dp
-    val cell = (side - gap * (Expedition.SIZE + 1)) / Expedition.SIZE
-    val swipe by androidx.compose.runtime.rememberUpdatedState(onSwipe)
-    Box(
-        Modifier.size(side).clip(RoundedCornerShape(24.dp)).background(Color.White.copy(alpha = 0.08f))
-            .border(1.dp, Color.White.copy(alpha = 0.14f), RoundedCornerShape(24.dp))
-            .pointerInput(Unit) {
-                var x = 0f
-                var y = 0f
-                var used = false
-                detectDragGestures(onDragStart = { x = 0f; y = 0f; used = false }) { change, drag ->
-                    change.consume()
-                    x += drag.x; y += drag.y
-                    // una sola jugada por gesto
-                    if (!used && maxOf(kotlin.math.abs(x), kotlin.math.abs(y)) > 24.dp.toPx()) {
-                        used = true
-                        swipe(
-                            if (kotlin.math.abs(x) > kotlin.math.abs(y)) { if (x > 0) Direction.RIGHT else Direction.LEFT }
-                            else { if (y > 0) Direction.DOWN else Direction.UP }
-                        )
-                    }
-                }
-            }
-    ) {
-        for (r in 0 until Expedition.SIZE) for (c in 0 until Expedition.SIZE) {
-            Box(Modifier.offset(gap + (cell + gap) * c, gap + (cell + gap) * r).size(cell).clip(RoundedCornerShape(16.dp)).background(Color.White.copy(alpha = 0.07f)))
-        }
-        state.tiles.sortedBy { it.id }.forEach { tile ->
-            key(tile.id) {
-                val px by animateDpAsState(gap + (cell + gap) * tile.col, spring(stiffness = 900f), label = "x")
-                val py by animateDpAsState(gap + (cell + gap) * tile.row, spring(stiffness = 900f), label = "y")
-                ExTileView(tile, cell, Modifier.offset(px, py))
-            }
-        }
-    }
-}
-
-@Composable
-private fun ExTileView(tile: ExTile, size: Dp, modifier: Modifier) {
-    var shown by remember { mutableStateOf(!tile.born) }
-    LaunchedEffect(Unit) { shown = true }
-    val pop by animateFloatAsState(if (!shown) 0.3f else 1f, spring(dampingRatio = 0.55f, stiffness = 600f), label = "pop")
-    val (top, bottom) = when (tile.kind) {
-        ExKind.WILD -> Color(0xFFFFE79A) to Color(0xFFE0A93B)
-        ExKind.BOMB -> Color(0xFF5B5F73) to Color(0xFF23263A)
-        ExKind.ICE -> Color(0xFFD6F4FF) to Color(0xFF86C8E8)
-        ExKind.NORMAL -> when (tile.value) {
-            2 -> Color(0xFFFFF6E8) to Color(0xFFF2DFC2)
-            4 -> Color(0xFFFCE2B6) to Color(0xFFF2CC8F)
-            8 -> Color(0xFFF7B98A) to Color(0xFFEE9560)
-            16 -> Color(0xFFEB8F78) to Color(0xFFDB6A57)
-            32 -> Color(0xFFE07A8F) to Color(0xFFC4506E)
-            64 -> Color(0xFFB27BD6) to Color(0xFF8B55B8)
-            128 -> Color(0xFF8FC2A8) to Color(0xFF5E9C80)
-            256 -> Color(0xFF6FB0D6) to Color(0xFF4478B0)
-            512 -> Color(0xFF8A8AF0) to Color(0xFF5555C8)
-            else -> Color(0xFFFFD66B) to Color(0xFFC98A1E)
-        }
-    }
-    val dark = tile.kind == ExKind.ICE || tile.kind == ExKind.WILD || (tile.kind == ExKind.NORMAL && tile.value <= 4)
-    val shape = RoundedCornerShape(16.dp)
-    val text = "${tile.value}"
-    Box(
-        modifier.size(size).scale(pop).shadow(if (tile.merged) 10.dp else 3.dp, shape).clip(shape)
-            .background(Brush.verticalGradient(listOf(top, bottom)))
-            .border(if (tile.kind == ExKind.ICE) 3.dp else 1.dp, Color.White.copy(alpha = if (tile.kind == ExKind.ICE) 0.9f else 0.35f), shape),
-        contentAlignment = Alignment.Center
-    ) {
-        when (tile.kind) {
-            ExKind.WILD -> ArtImage("cozy.star", Modifier.size(size * 0.72f))
-            ExKind.BOMB -> ArtImage("mega.bomb", Modifier.size(size * 0.84f))
-            else -> {
-                Text(
-                    text,
-                    fontSize = (size.value * (if (text.length >= 4) 0.28f else if (text.length == 3) 0.34f else 0.42f)).sp,
-                    fontWeight = FontWeight.Black,
-                    color = if (dark) Color(0xFF4A3520) else Color.White,
-                    maxLines = 1
-                )
-                if (tile.kind == ExKind.ICE) ArtImage("mega.ice", Modifier.size(size))
-            }
-        }
-    }
-}
-
-@Composable
-private fun ExButton(text: String, enabled: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
+internal fun ExButton(text: String, enabled: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
     val shape = RoundedCornerShape(16.dp)
     Box(
         modifier.clip(shape)
@@ -406,7 +321,7 @@ private fun ExButton(text: String, enabled: Boolean, modifier: Modifier = Modifi
 }
 
 @Composable
-private fun Overlay(content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit) {
+internal fun Overlay(content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit) {
     Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.72f)).pointerInput(Unit) { detectDragGestures { change, _ -> change.consume() } }, contentAlignment = Alignment.Center) {
         Column(
             Modifier.padding(20.dp).widthIn(max = 420.dp).fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(DeepSoft)

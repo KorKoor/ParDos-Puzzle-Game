@@ -77,7 +77,27 @@ speech = [
     line(poly((30, 48), (60, 48), close=False), "#8A7AB8", 5),
 ]
 
+U = [0, 24, 18, 1, 24, 52, 2, 24, 70, 36, 82, 50, 82, 2, 64, 82, 76, 70, 76, 52, 1, 76, 18]
+
+magnet = [
+    line(U, "#2B1030", 30),
+    line(U, "#F4F1FA", 24),
+    line([0, 24, 34, 1, 24, 52, 2, 24, 70, 36, 82, 50, 82, 2, 64, 82, 76, 70, 76, 52, 1, 76, 34], "#E8405A", 24),
+    line(poly((17, 34), (31, 34), close=False), "#2B1030", 2.5),
+    line(poly((69, 34), (83, 34), close=False), "#2B1030", 2.5),
+    fill(star(50, 40, 11), "#FFE066"),
+]
+
+chain = []
+for i in range(6):
+    cx, cy = 10 + i * 16, 83
+    rx, ry = (12, 8) if i % 2 == 0 else (11, 4)
+    chain += [line(circle(cx, cy, rx, ry), "#2E2A3A", 7.5), line(circle(cx, cy, rx, ry), "#C9CCE0", 3.8)]
+chain += [fill(poly((40, 70), (60, 70), (62, 94), (38, 94)), "#F1C95A", "#2E2A3A", 2.5), line([0, 44, 71, 2, 44, 60, 56, 60, 56, 71], "#2E2A3A", 4)]
+
 art = {
+    "mega.magnet": {"w": 100, "h": 100, "s": magnet},
+    "mega.chain": {"w": 100, "h": 100, "s": chain},
     "mega.bomb": {"w": 100, "h": 100, "s": bomb},
     "mega.ice": {"w": 100, "h": 100, "s": ice},
     "mega.story": {"w": 100, "h": 100, "s": speech},

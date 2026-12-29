@@ -57,7 +57,7 @@ class ExpeditionTest {
                     cleared++
                     Expedition.choose(s, s.choices.first())
                 } else {
-                    val best = Direction.entries.map { it to Expedition.slide(s.tiles, it) }.filter { it.second.changed }
+                    val best = Direction.entries.map { it to Expedition.slide(s.tiles, it, portals = Expedition.portalsOf(s)) }.filter { it.second.changed }
                         .maxByOrNull { it.second.damage * 10 + (16 - it.second.tiles.size) - it.first.ordinal }
                     assertTrue(best != null, "en juego siempre hay una jugada (semilla $seed, etapa ${s.stage})")
                     Expedition.move(s, best.first)

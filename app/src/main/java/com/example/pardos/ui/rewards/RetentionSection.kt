@@ -103,6 +103,7 @@ fun RetentionSection(
         if (reached >= 5) {
             com.korkoor.pardos.ui.expedition.ExpeditionCard(onChanged = onProfileChanged)
             com.korkoor.pardos.ui.garden.GardenCard()
+            com.korkoor.pardos.ui.arcade.ArcadeCard(onChanged = onProfileChanged)
         } else NextUnlock("La Expedición y tu Jardín", 5)
         if (reached >= 20) com.korkoor.pardos.ui.pantheon.PantheonCard(onPlay = onPantheon)
         if (reached >= 3) TodayStrip(
