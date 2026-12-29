@@ -10,7 +10,7 @@ import androidx.compose.material.icons.rounded.ArrowForward
 import androidx.compose.material.icons.rounded.ArrowUpward
 import androidx.compose.material.icons.rounded.Groups
 import com.korkoor.pardos.ui.design.Icon
-import androidx.compose.material3.Text
+import com.korkoor.pardos.i18n.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment

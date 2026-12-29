@@ -3,11 +3,11 @@ package com.korkoor.pardos.domain.arcade
 import com.korkoor.pardos.domain.expedition.ExKind
 
 /**
- * Los niveles del editor viajan como un código corto que se pega en el juego, por ejemplo "PD1-47.a1#P...-x".
- * Formato: PD1-<tamaño><meta><casillas>-<control>. Casillas: '.' vacía, '#' hueco, 'O' portal, o tipo + exponente.
+ * Los niveles del editor viajan como un código corto que se pega en el juego, por ejemplo "PN1-47.a1#P...-x".
+ * Formato: PN1-<tamaño><meta><casillas>-<control>. Casillas: '.' vacía, '#' hueco, 'O' portal, o tipo + exponente.
  */
 object LevelCode {
-    private const val PREFIX = "PD1-"
+    private const val PREFIX = "PN1-"
     private const val DIGITS = "0123456789abcdefghij"
     const val MIN_SIZE = 3
     const val MAX_SIZE = 7

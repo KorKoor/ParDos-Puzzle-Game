@@ -80,6 +80,11 @@ object PardosNotifier {
             Log.w(TAG, "Aviso omitido: POST_NOTIFICATIONS no concedido")
             return false
         }
+        com.korkoor.pardos.i18n.I18n.init(context)
+        @Suppress("NAME_SHADOWING")
+        val title = com.korkoor.pardos.i18n.tr(title)
+        @Suppress("NAME_SHADOWING")
+        val message = com.korkoor.pardos.i18n.tr(message)
         NotificationChannels.ensure(context)
         val route = NotificationRoute.forKey(key)
 

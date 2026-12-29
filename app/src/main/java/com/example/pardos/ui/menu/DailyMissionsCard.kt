@@ -13,7 +13,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material3.Text
+import com.korkoor.pardos.i18n.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -158,11 +158,11 @@ fun DailyMissionsCard(
                         val milestone = retention.lastPerfectMilestone.also { retention.lastPerfectMilestone = null }
                         Toast.makeText(
                             context,
-                            when {
+                            com.korkoor.pardos.i18n.tr(when {
                                 milestone != null -> "¡Racha perfecta de ${milestone.days} días! +${milestone.gems} gemas"
                                 bonus -> "¡Día perfecto! Cofre + ${Economy.DAILY_MISSIONS_BONUS_GEMS} gemas de regalo"
                                 else -> "+$coins monedas y +${mission.xpReward} XP"
-                            },
+                            }),
                             Toast.LENGTH_SHORT
                         ).show()
                         refreshTrigger++

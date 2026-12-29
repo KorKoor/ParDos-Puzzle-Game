@@ -22,7 +22,7 @@ import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.CircularProgressIndicator
 import com.korkoor.pardos.ui.design.Icon
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import com.korkoor.pardos.i18n.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -132,7 +132,7 @@ fun FriendsScreen(onBack: () -> Unit, onAcceptChallenge: (com.korkoor.pardos.dom
                                 onClick = {
                                     challengeManager.markAccepted(invite.id) { deleted ->
                                         if (deleted) onAcceptChallenge(invite.challenge)
-                                        else Toast.makeText(context, "No se pudo abrir el reto", Toast.LENGTH_SHORT).show()
+                                        else Toast.makeText(context, com.korkoor.pardos.i18n.tr("No se pudo abrir el reto"), Toast.LENGTH_SHORT).show()
                                     }
                                 },
                                 shape = RoundedCornerShape(20.dp), color = Color.White, shadowElevation = 4.dp,
@@ -171,7 +171,7 @@ fun FriendsScreen(onBack: () -> Unit, onAcceptChallenge: (com.korkoor.pardos.dom
                             SmallRoundButton(Icons.Rounded.ContentCopy, Navy.copy(alpha = 0.08f), Navy) {
                                 if (me.uid.isNotEmpty()) {
                                     clipboard.setText(AnnotatedString(me.uid))
-                                    Toast.makeText(context, "¡Código copiado!", Toast.LENGTH_SHORT).show()
+                                    Toast.makeText(context, com.korkoor.pardos.i18n.tr("¡Código copiado!"), Toast.LENGTH_SHORT).show()
                                 }
                             }
                             Spacer(Modifier.width(8.dp))
@@ -213,14 +213,14 @@ fun FriendsScreen(onBack: () -> Unit, onAcceptChallenge: (com.korkoor.pardos.dom
                                                 scope.launch {
                                                     adding = false
                                                     codeInput = ""
-                                                    Toast.makeText(context, "¡$name ahora es tu amigo!", Toast.LENGTH_SHORT).show()
+                                                    Toast.makeText(context, com.korkoor.pardos.i18n.tr("¡$name ahora es tu amigo!"), Toast.LENGTH_SHORT).show()
                                                     reload()
                                                 }
                                             },
                                             onError = { msg ->
                                                 scope.launch {
                                                     adding = false
-                                                    Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
+                                                    Toast.makeText(context, com.korkoor.pardos.i18n.tr(msg), Toast.LENGTH_SHORT).show()
                                                 }
                                             }
                                         )
@@ -408,7 +408,7 @@ fun shareMyCode(context: Context, uid: String, shortCode: String = uid.take(8).u
     val text = com.korkoor.pardos.domain.social.ShareText.invite(shortCode)
     val sendIntent = Intent().apply {
         action = Intent.ACTION_SEND
-        putExtra(Intent.EXTRA_TEXT, text)
+        putExtra(Intent.EXTRA_TEXT, com.korkoor.pardos.i18n.tr(text))
         type = "text/plain"
     }
     context.startActivity(Intent.createChooser(sendIntent, "Invitar a un amigo"))

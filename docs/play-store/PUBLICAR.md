@@ -112,3 +112,35 @@ Our biggest ParDos update yet!
 • The Pantheon: 60 bosses across 12 halls
 • Illustrated album, new sounds and a streak widget
 ```
+
+## Versión 4.1 (26) — Modos, fichas nuevas, inglés y portugués
+
+Archivo: `app/release/ParDos-4.1-26.aab` (firmado con la clave que Play tiene registrada).
+Incluye todo lo de la 4.0: si la 4.0 aún no está publicada, puedes subir solo esta.
+
+**Notas (español)**
+```
+• Cinco modos: contrarreloj, un movimiento, relax, tableros con forma y editor
+• Crea niveles y compártelos con un código
+• Fichas imán, cadena, fantasma, roca y portales
+• Jefes con más tipos de ataque
+• Ahora también en inglés y portugués, y mejor en tablets
+```
+
+**Notes (English)**
+```
+• Five modes: time attack, one move, relax, shaped boards and editor
+• Build levels and share them with a code
+• Magnet, chain, ghost, rock and portal tiles
+• Bosses with new kinds of attacks
+• Now in English and Portuguese, and better on tablets
+```
+
+**Notas (português)**
+```
+• Cinco modos: contra o relógio, um movimento, relax, formas e editor
+• Crie níveis e compartilhe com um código
+• Peças ímã, corrente, fantasma, rocha e portais
+• Chefes com novos tipos de ataque
+• Agora em português e inglês, e melhor em tablets
+```

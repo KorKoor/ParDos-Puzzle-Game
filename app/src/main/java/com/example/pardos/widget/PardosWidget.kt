@@ -25,8 +25,9 @@ class PardosWidget : AppWidgetProvider() {
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
         val streak = ProfileManager(context).getProfile().currentStreak
         val views = RemoteViews(context.packageName, R.layout.widget_pardos)
-        views.setTextViewText(R.id.widget_streak, if (streak == 1) "1 día de racha" else "$streak días de racha")
-        views.setTextViewText(R.id.widget_hint, if (streak > 0) "Juega hoy para no perderla" else "Empieza tu racha hoy")
+        com.korkoor.pardos.i18n.I18n.init(context)
+        views.setTextViewText(R.id.widget_streak, com.korkoor.pardos.i18n.tr(if (streak == 1) "1 día de racha" else "$streak días de racha"))
+        views.setTextViewText(R.id.widget_hint, com.korkoor.pardos.i18n.tr(if (streak > 0) "Juega hoy para no perderla" else "Empieza tu racha hoy"))
         flame(context)?.let { views.setImageViewBitmap(R.id.widget_icon, it) }
         views.setOnClickPendingIntent(
             R.id.widget_root,

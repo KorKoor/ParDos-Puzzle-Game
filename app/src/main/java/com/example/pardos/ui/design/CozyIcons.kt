@@ -13,7 +13,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.InlineTextContent
 import androidx.compose.foundation.text.appendInlineContent
 import androidx.compose.material3.LocalContentColor
-import androidx.compose.material3.Text
+import com.korkoor.pardos.i18n.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.State
@@ -609,6 +609,8 @@ fun CozyText(
     maxLines: Int = Int.MAX_VALUE,
     overflow: TextOverflow = TextOverflow.Clip
 ) {
+    @Suppress("NAME_SHADOWING")
+    val text = com.korkoor.pardos.i18n.tr(text)
     val iconSize = if (fontSize == TextUnit.Unspecified) 16.sp else (fontSize.value * 1.25f).sp
     val annotated = remember(text) {
         AnnotatedString.Builder().apply {

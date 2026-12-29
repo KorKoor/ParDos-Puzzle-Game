@@ -73,7 +73,7 @@ class InAppUpdate(private val activity: ComponentActivity) {
     }
 
     private fun finishFlexible() {
-        Toast.makeText(activity, "Actualización lista: reiniciando ParDos…", Toast.LENGTH_SHORT).show()
+        Toast.makeText(activity, com.korkoor.pardos.i18n.tr("Actualización lista: reiniciando ParDos…"), Toast.LENGTH_SHORT).show()
         manager.completeUpdate()
     }
 

@@ -116,6 +116,22 @@ class MainActivity : ComponentActivity() {
         com.korkoor.pardos.widget.PardosWidget.refresh(this)
     }
 
+    /**
+     * En tablets las pantallas diseñadas para teléfono quedaban estiradas y diminutas. Se agranda todo en proporción
+     * (textos, botones y ventanas) como si la pantalla midiera unos 600 dp de ancho.
+     */
+    override fun attachBaseContext(newBase: android.content.Context) {
+        val config = android.content.res.Configuration(newBase.resources.configuration)
+        val smallest = config.smallestScreenWidthDp
+        if (smallest < 660) return super.attachBaseContext(newBase)
+        val factor = (smallest / 600f).coerceAtMost(1.4f)
+        config.densityDpi = (config.densityDpi * factor).toInt()
+        config.screenWidthDp = (config.screenWidthDp / factor).toInt()
+        config.screenHeightDp = (config.screenHeightDp / factor).toInt()
+        config.smallestScreenWidthDp = (smallest / factor).toInt()
+        super.attachBaseContext(newBase.createConfigurationContext(config))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         Log.d(TAG, "onCreate - app launch start")
@@ -143,6 +159,7 @@ class MainActivity : ComponentActivity() {
         }
 
         routeFromNotification = intent?.getStringExtra(com.korkoor.pardos.notifications.NotificationRoute.EXTRA)
+        com.korkoor.pardos.i18n.I18n.init(this)
         notificationManager = ZenNotificationManager(this)
         // Sonido: efectos y música (se carga en segundo plano)
         com.korkoor.pardos.audio.GameAudio.init(this)

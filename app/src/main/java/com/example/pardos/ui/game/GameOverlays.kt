@@ -28,6 +28,7 @@ import androidx.compose.material.icons.filled.Flag
 import androidx.compose.material.icons.filled.PlayCircle
 import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material3.*
+import com.korkoor.pardos.i18n.Text
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
@@ -364,7 +365,7 @@ fun ReplayViewerDialog(ownReplay: com.korkoor.pardos.data.local.SavedGameReplay,
                         val code = com.korkoor.pardos.data.local.ReplayCode.encode(ownReplay)
                         val send = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
                             type = "text/plain"
-                            putExtra(android.content.Intent.EXTRA_TEXT, "Mi partida de ParDos (${ownReplay.finalScore} puntos). Pégala en Revisión > Comparar para verla y ganarme: $code")
+                            putExtra(android.content.Intent.EXTRA_TEXT, com.korkoor.pardos.i18n.tr("Mi partida de ParDos (${ownReplay.finalScore} puntos). Pégala en Revisión > Comparar para verla y ganarme: $code"))
                         }
                         context.startActivity(android.content.Intent.createChooser(send, "Compartir repetición"))
                     }) { Text("Compartir código") }

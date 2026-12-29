@@ -27,7 +27,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Text
+import com.korkoor.pardos.i18n.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -469,7 +469,7 @@ private fun Editor(onBack: () -> Unit, onPlay: (BoardSpec) -> Unit) {
         Spacer(Modifier.height(8.dp))
         ExButton("Compartir código", playable, Modifier.fillMaxWidth()) {
             val text = "Juega mi nivel de ParDos: copia este código y pégalo en Modos › Editor\n${LevelCode.encode(spec)}\n${ShareText.STORE_URL}"
-            val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
+            val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, com.korkoor.pardos.i18n.tr(text))
             context.startActivity(Intent.createChooser(send, "Compartir nivel"))
         }
         Spacer(Modifier.height(18.dp))

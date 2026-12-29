@@ -9,15 +9,15 @@ data class WhatsNewItem(val icon: String, val title: String, val body: String)
  */
 object WhatsNew {
     /** Código de versión a partir del cual existen estas novedades. */
-    const val SINCE_VERSION = 25
+    const val SINCE_VERSION = 26
     const val MAX_ITEMS = 5
 
     val items: List<WhatsNewItem> = listOf(
-        WhatsNewItem("league", "¡Feliz año nuevo!", "Fuegos, las 12 campanadas y tu regalo de regreso hasta el 10 de enero."),
-        WhatsNewItem("duel", "Expedición", "Comodines, bombas, hielo y una mejora a elegir tras cada tablero."),
-        WhatsNewItem("map", "El Jardín y los Guardianes", "Recupera las semillas, reconstruye tu jardín y elige compañero."),
-        WhatsNewItem("chest", "El Panteón", "60 jefes en 12 salas, cada uno con sus propias reglas."),
-        WhatsNewItem("settings", "Más bonito y con widget", "Álbum ilustrado, sonidos nuevos y tu racha en la pantalla de inicio.")
+        WhatsNewItem("league", "Cinco modos nuevos", "Contrarreloj, un movimiento, relax y tableros con forma."),
+        WhatsNewItem("map", "Crea tus niveles", "Dibuja un tablero y compártelo con un código."),
+        WhatsNewItem("chest", "Fichas nuevas", "Imán, cadena, fantasma, roca y portales en la Expedición."),
+        WhatsNewItem("duel", "Jefes con más trucos", "Encadenan, revuelven, debilitan y tapan los números."),
+        WhatsNewItem("settings", "Tres idiomas y tablets", "Español, inglés y portugués, y pantallas grandes.")
     ).also { check(it.size <= MAX_ITEMS) }
 
     /**

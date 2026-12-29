@@ -31,6 +31,7 @@ import androidx.compose.material.icons.filled.Flag
 import androidx.compose.material.icons.filled.PlayCircle
 import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material3.*
+import com.korkoor.pardos.i18n.Text
 import com.korkoor.pardos.ui.design.Icon
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -596,7 +597,7 @@ fun GameScreen(
                         )
                         val send = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
                             type = "text/plain"
-                            putExtra(android.content.Intent.EXTRA_TEXT, text)
+                            putExtra(android.content.Intent.EXTRA_TEXT, com.korkoor.pardos.i18n.tr(text))
                         }
                         context.startActivity(android.content.Intent.createChooser(send, null))
                     }
@@ -689,7 +690,7 @@ fun GameScreen(
                     val losses = remember(helpLevel, state.isGameOver) { context.getSharedPreferences("pardos_storage", android.content.Context.MODE_PRIVATE).getInt("attempts_fail_level_$helpLevel", 0) }
                     var helpClosed by remember(helpLevel, state.isGameOver) { mutableStateOf(false) }
                     if (!helpClosed && state.gameMode == GameMode.CLASICO && !viewModel.towerActive && helpStore.shouldOfferHelp(helpLevel, losses)) {
-                        com.korkoor.pardos.ui.shop.StruggleHelpDialog(helpLevel, gemsNow, onDismiss = { helpClosed = true }, onMessage = { android.widget.Toast.makeText(context, it, android.widget.Toast.LENGTH_SHORT).show() })
+                        com.korkoor.pardos.ui.shop.StruggleHelpDialog(helpLevel, gemsNow, onDismiss = { helpClosed = true }, onMessage = { android.widget.Toast.makeText(context, com.korkoor.pardos.i18n.tr(it), android.widget.Toast.LENGTH_SHORT).show() })
                     }
                 }
             }

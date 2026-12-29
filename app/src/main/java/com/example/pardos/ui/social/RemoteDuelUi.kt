@@ -14,7 +14,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.*
 import com.korkoor.pardos.ui.design.Icon
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import com.korkoor.pardos.i18n.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
@@ -48,7 +48,7 @@ import kotlinx.coroutines.delay
 fun shareChallenge(context: Context, challenge: RemoteChallenge) {
     val send = Intent(Intent.ACTION_SEND).apply {
         type = "text/plain"
-        putExtra(Intent.EXTRA_TEXT, RemoteDuel.shareText(challenge, ShareText.STORE_URL))
+        putExtra(Intent.EXTRA_TEXT, com.korkoor.pardos.i18n.tr(RemoteDuel.shareText(challenge, ShareText.STORE_URL)))
     }
     context.startActivity(Intent.createChooser(send, "Lanzar reto"))
 }
@@ -161,9 +161,9 @@ fun RemoteDuelOverlay(
                                                         onClick = {
                                                             friendChallengeManager.send(friend.uid, profileManager.getProfile().name, ch) { error ->
                                                                 if (error == null) {
-                                                                    Toast.makeText(context, "Reto enviado a ${friend.name}", Toast.LENGTH_SHORT).show()
+                                                                    Toast.makeText(context, com.korkoor.pardos.i18n.tr("Reto enviado a ${friend.name}"), Toast.LENGTH_SHORT).show()
                                                                     showFriendPicker = false
-                                                                } else Toast.makeText(context, error, Toast.LENGTH_LONG).show()
+                                                                } else Toast.makeText(context, com.korkoor.pardos.i18n.tr(error), Toast.LENGTH_LONG).show()
                                                             }
                                                         },
                                                         modifier = Modifier.fillMaxWidth()

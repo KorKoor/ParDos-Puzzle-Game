@@ -20,7 +20,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Text
+import com.korkoor.pardos.i18n.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -227,7 +227,7 @@ private fun YearRecapDialog(store: NewYearStore, onDismiss: () -> Unit) {
         Spacer(Modifier.height(14.dp))
         DialogButton("Compartir", GiltDeep) {
             val text = NewYear.recapText(year, totals.first, totals.second, profile.playerLevel, best)
-            val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
+            val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, com.korkoor.pardos.i18n.tr(text))
             context.startActivity(Intent.createChooser(send, "Compartir"))
         }
         Spacer(Modifier.height(8.dp))

@@ -28,6 +28,7 @@ import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material3.*
+import com.korkoor.pardos.i18n.Text
 import com.korkoor.pardos.ui.design.Icon
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -243,7 +244,7 @@ private fun CustomLevelSharing(
                     val updated = (savedCodes + weeklyCode).distinct().takeLast(12)
                     savedCodes = updated
                     preferences.edit().putStringSet("saved_codes", updated.toSet()).apply()
-                    Toast.makeText(context, "Guardado en tus tableros", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, com.korkoor.pardos.i18n.tr("Guardado en tus tableros"), Toast.LENGTH_SHORT).show()
                 }, enabled = weeklyCode.isNotBlank()) { Text("Guardar", fontWeight = FontWeight.Bold) }
             }
         }
@@ -262,7 +263,7 @@ private fun CustomLevelSharing(
                         val updated = (savedCodes + currentCode).distinct().takeLast(12)
                         savedCodes = updated
                         preferences.edit().putStringSet("saved_codes", updated.toSet()).apply()
-                        Toast.makeText(context, "Configuración guardada", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, com.korkoor.pardos.i18n.tr("Configuración guardada"), Toast.LENGTH_SHORT).show()
                     },
                     enabled = currentCode.isNotBlank()
                 ) { Text("Guardar", fontWeight = FontWeight.Bold) }
@@ -270,7 +271,7 @@ private fun CustomLevelSharing(
                     onClick = {
                         val send = Intent(Intent.ACTION_SEND).apply {
                             type = "text/plain"
-                            putExtra(Intent.EXTRA_TEXT, "Prueba mi tablero personalizado de ParDos: $currentCode")
+                            putExtra(Intent.EXTRA_TEXT, com.korkoor.pardos.i18n.tr("Prueba mi tablero personalizado de ParDos: $currentCode"))
                         }
                         context.startActivity(Intent.createChooser(send, "Compartir tablero"))
                     },
@@ -300,11 +301,11 @@ private fun CustomLevelSharing(
             TextButton(
                 onClick = {
                     val shared = com.korkoor.pardos.domain.logic.CustomLevelCode.decode(codeInput)
-                    if (shared == null) Toast.makeText(context, "El código no es válido", Toast.LENGTH_SHORT).show()
+                    if (shared == null) Toast.makeText(context, com.korkoor.pardos.i18n.tr("El código no es válido"), Toast.LENGTH_SHORT).show()
                     else {
                         onApply(shared)
                         codeInput = ""
-                        Toast.makeText(context, "Tablero cargado", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, com.korkoor.pardos.i18n.tr("Tablero cargado"), Toast.LENGTH_SHORT).show()
                     }
                 },
                 enabled = codeInput.isNotBlank(),

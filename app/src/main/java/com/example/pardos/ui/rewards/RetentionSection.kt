@@ -173,7 +173,7 @@ private fun markPrimerAsked(context: android.content.Context) {
 /** Siempre queda algo pendiente: lo que se abre a continuación. */
 @Composable
 private fun NextUnlock(what: String, level: Int) {
-    androidx.compose.material3.Text(
+    com.korkoor.pardos.i18n.Text(
         "En el nivel $level se abre: $what",
         modifier = Modifier.padding(vertical = 10.dp, horizontal = 8.dp),
         fontSize = 13.sp,

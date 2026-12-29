@@ -21,7 +21,7 @@ import androidx.compose.material.icons.rounded.LocalFireDepartment
 import androidx.compose.material.icons.rounded.PlayArrow
 import com.korkoor.pardos.ui.design.Icon
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import com.korkoor.pardos.i18n.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -283,7 +283,7 @@ fun QuickActionCard(
                 fontWeight = FontWeight.Black,
                 color = if (dark) Color.White else Navy,
                 letterSpacing = 0.3.sp,
-                maxLines = 1,
+                maxLines = 2,
                 softWrap = false
             )
         }
