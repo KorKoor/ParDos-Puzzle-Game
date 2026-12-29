@@ -34,6 +34,37 @@ private extension AppModel {
     }
 }
 
+/// Confeti que titila detrás de la fiesta. Queda quieto si el teléfono pide reducir el movimiento.
+private struct NewYearSparkles: View {
+    var count: Int = 18
+    @Environment(\.accessibilityReduceMotion) private var still
+    @State private var lit = false
+
+    var body: some View {
+        GeometryReader { geo in
+            ForEach(0..<count, id: \.self) { i in
+                dot(i, width: geo.size.width, height: geo.size.height)
+            }
+        }
+        .allowsHitTesting(false)
+        .onAppear { lit = !still }
+    }
+
+    private func dot(_ i: Int, width: CGFloat, height: CGFloat) -> some View {
+        let colors: [Color] = [champagne, Color(hex: 0xFF8AD8), Color(hex: 0x6FD3FF)]
+        let x = CGFloat((i * 73 + 29) % 100) / 100
+        let y = CGFloat((i * 41 + 11) % 100) / 100
+        let size = CGFloat(3 + i % 4)
+        let speed = Animation.easeInOut(duration: 1.1 + Double(i % 5) * 0.3).repeatForever(autoreverses: true)
+        return Circle()
+            .fill(colors[i % colors.count])
+            .frame(width: size, height: size)
+            .opacity(lit == (i % 2 == 0) ? 0.85 : 0.2)
+            .position(x: x * width, y: y * height)
+            .animation(still ? nil : speed, value: lit)
+    }
+}
+
 /// Tarjeta de Inicio; fuera de la temporada no se ve.
 struct NewYearCard: View {
     @EnvironmentObject var model: AppModel
@@ -61,6 +92,7 @@ struct NewYearCard: View {
                 .padding(16)
                 .background(RoundedRectangle(cornerRadius: 24, style: .continuous)
                     .fill(LinearGradient(colors: [night, nightSoft], startPoint: .topLeading, endPoint: .bottomTrailing)))
+                .overlay(NewYearSparkles(count: 14))
                 .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).stroke(champagne.opacity(0.7), lineWidth: 1.5))
             }
             .buttonStyle(PlainButtonStyle())
@@ -77,6 +109,7 @@ private struct NewYearSheet: View {
         let data = model.loadNewYear()
         return ZStack {
             LinearGradient(colors: [night, nightSoft], startPoint: .top, endPoint: .bottom).ignoresSafeArea()
+            NewYearSparkles(count: 40).ignoresSafeArea()
             ScrollView(showsIndicators: false) {
                 VStack(spacing: 12) {
                     HubHeader(title: locf("Feliz %d", data?.year ?? 2027), subtitle: loc("Doce retos, como las doce uvas"), back: close)

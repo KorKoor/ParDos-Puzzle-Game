@@ -52,6 +52,11 @@ def esc(s):
     return s.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n")
 
 
+def percent(text):
+    """Duplica los % sueltos; los huecos %d y %@ escritos a mano en el codigo (para String(format:)) se dejan igual."""
+    return re.sub(r"%(?![d@])", "%%", text)
+
+
 def main():
     write(T, "en.lproj")
     write(PT, "pt.lproj")
@@ -70,8 +75,8 @@ def write(table, folder):
             it = iter(combo)
             key = ""
             for kind, value in parts:
-                key += unescape(value).replace("%", "%%") if kind == "t" else next(it)
-            val = en.replace("%", "%%")
+                key += percent(unescape(value)) if kind == "t" else next(it)
+            val = percent(en)
             for n, spec in enumerate(combo):
                 val = val.replace("{%d}" % n, "%%%d$%s" % (n + 1, spec[1:]))
             if key in seen:

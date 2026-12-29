@@ -597,4 +597,7 @@ T = {
     "Dibuja un tablero y compártelo con un código.": "Draw a board and share it with a code.",
     "Portugués": "Portuguese",
     "La app ahora también está en portugués.": "The app is now also in Portuguese.",
+    # Medianoche
+    "¡Feliz %d!": "Happy %d!",
+    "Tu regalo y las 12 campanadas te esperan en ParDos.": "Your gift and the 12 chimes are waiting in ParDos.",
 }

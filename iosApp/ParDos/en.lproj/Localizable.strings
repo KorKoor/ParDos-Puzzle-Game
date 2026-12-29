@@ -1,15 +1,15 @@
 /* Generado por iosApp/tools/make_localizable.py: no editar a mano. */
 
-"%%@ vuelve a tu jardín" = "%%@ returns to your garden";
-"%%d cofres épicos" = "%%d epic chests";
-"%%d de 12 campanadas" = "%%d of 12 chimes";
-"%%d de 3 acertados" = "%%d of 3 correct";
-"%%d estrellas" = "%%d stars";
-"%%d monedas · %%d gemas" = "%%d coins · %%d gems";
-"%%d monedas · vidas %%d" = "%%d coins · lives %%d";
-"%%d s · puntos %%d" = "%%d s · points %%d";
-"+%%d monedas" = "+%%d coins";
-"+%%d monedas · +%%d gemas" = "+%%d coins · +%%d gems";
+"%@ vuelve a tu jardín" = "%@ returns to your garden";
+"%d cofres épicos" = "%d epic chests";
+"%d de 12 campanadas" = "%d of 12 chimes";
+"%d de 3 acertados" = "%d of 3 correct";
+"%d estrellas" = "%d stars";
+"%d monedas · %d gemas" = "%d coins · %d gems";
+"%d monedas · vidas %d" = "%d coins · lives %d";
+"%d s · puntos %d" = "%d s · points %d";
+"+%d monedas" = "+%d coins";
+"+%d monedas · +%d gemas" = "+%d coins · +%d gems";
 "+1 barrida de las 4 fichas más pequeñas" = "+1 sweep of the 4 smallest tiles";
 "+1 vida: al llenarse, se limpia media mesa" = "+1 life: when full, half the board clears";
 "+3 deshacer" = "+3 undo";
@@ -28,7 +28,7 @@
 "1 giro gratis al día. Puede tocarte monedas, gemas, un cofre o puntos del pase." = "1 free spin a day. You can win coins, gems, a chest or pass points.";
 "5 gemas = %lld monedas" = "5 gems = %1$lld coins";
 "5 gemas = %@ monedas" = "5 gems = %1$@ coins";
-"60 segundos. Las fusiones grandes dan tiempo. Récord: %%d" = "60 seconds. Big merges give you time. Best: %%d";
+"60 segundos. Las fusiones grandes dan tiempo. Récord: %d" = "60 seconds. Big merges give you time. Best: %d";
 "A ese le gano con un estornudo." = "I could beat that one with a sneeze.";
 "A las %lld casillas cobradas: cofre %lld" = "At %1$lld days claimed: %2$lld";
 "A las %lld casillas cobradas: cofre %@" = "At %1$lld days claimed: %2$@";
@@ -39,8 +39,8 @@
 "Abajo" = "Down";
 "Abrir otro hueco" = "Open another slot";
 "Abrir regalo" = "Open gift";
-"Acertijo %%d" = "Puzzle %%d";
-"Acertijo %%d: un solo deslizamiento" = "Puzzle %%d: a single swipe";
+"Acertijo %d" = "Puzzle %d";
+"Acertijo %d: un solo deslizamiento" = "Puzzle %d: a single swipe";
 "Acertijos del día" = "Daily puzzles";
 "Acertijos del día, contrarreloj, relax, formas y tus niveles" = "Daily puzzles, time attack, relax, shapes and your levels";
 "Acertijos del día, contrarreloj, un movimiento, relax y formas." = "Daily puzzles, time attack, one move, relax and shapes.";
@@ -66,7 +66,7 @@
 "Automático" = "Automatic";
 "Automático: el de Noche de brujas en octubre y el clásico el resto del año." = "Automatic: the Halloween Night icon in October and the classic one the rest of the year.";
 "Ayudas" = "Helpers";
-"AÑO NUEVO %%d" = "NEW YEAR %%d";
+"AÑO NUEVO %d" = "NEW YEAR %d";
 "Año Nuevo" = "New Year";
 "Aún falta" = "Not yet";
 "Aún no has jugado ninguno." = "You haven't played any yet.";
@@ -152,7 +152,7 @@
 "De hoy" = "Today's";
 "De la semana" = "This week's";
 "Derecha" = "Right";
-"Deshacer (%%d)" = "Undo (%%d)";
+"Deshacer (%d)" = "Undo (%d)";
 "Desierto Dorado" = "Golden Desert";
 "Despacio se llega. Y si no, repetimos." = "Slow and steady. And if not, we go again.";
 "Dibuja un tablero y compártelo con un código" = "Draw a board and share it with a code";
@@ -191,12 +191,12 @@
 "En un tablero de 3×3 las metas muy altas son casi imposibles." = "On a 3×3 board very high goals are almost impossible.";
 "Encontré algo brillante. Te va a gustar." = "I found something shiny. You'll like it.";
 "Escoba" = "Broom";
-"Escoba (%%d)" = "Broom (%%d)";
+"Escoba (%d)" = "Broom (%d)";
 "Ese código no está completo o tiene un error." = "That code is incomplete or has a mistake.";
 "Ese día ya no se puede recuperar" = "That day can no longer be recovered";
 "Esperar" = "Wait";
 "Expedición y jardín" = "Expedition and garden";
-"Expedición · tablero %%d" = "Expedition · board %%d";
+"Expedición · tablero %d" = "Expedition · board %d";
 "Expedición, jardín y más" = "Expedition, garden and more";
 "Faltan %lld puntos para %lld" = "%1$lld points to %2$lld";
 "Faltan %lld puntos para %@" = "%1$lld points to %2$@";
@@ -206,17 +206,17 @@
 "Faro Fantasma" = "Ghost Lighthouse";
 "Faro en la Bruma" = "Lighthouse in the Mist";
 "Farol" = "Lantern";
-"Feliz %%d" = "Happy %%d";
+"Feliz %d" = "Happy %d";
 "Ficha de intercambio" = "Trade token";
 "Fichas especiales, guardianes y un jardín que crece contigo." = "Special tiles, guardians and a garden that grows with you.";
 "Fichas especiales, guardianes y una mejora tras cada tablero" = "Special tiles, guardians and an upgrade after every board";
 "Fin de la expedición" = "End of the expedition";
 "Fondo" = "Background";
-"Forma la ficha %%d" = "Make the %%d tile";
-"Forma la ficha %%d · %%d jugadas" = "Make the %%d tile · %%d moves";
+"Forma la ficha %d" = "Make the %d tile";
+"Forma la ficha %d · %d jugadas" = "Make the %d tile · %d moves";
 "Forma la ficha 256" = "Make the 256 tile";
 "Forma la ficha meta" = "Make the goal tile";
-"Forma un %%d en la estrella" = "Make a %%d on the star";
+"Forma un %d en la estrella" = "Make a %d on the star";
 "Foto" = "Photo";
 "Fuerza" = "Strength";
 "Fusión se está recargando" = "Merge is recharging";
@@ -245,7 +245,7 @@
 "Hacía mucho que nadie me ganaba. Gracias." = "It's been a long time since anyone beat me. Thank you.";
 "Halloween" = "Halloween";
 "Hasta raras" = "Up to rare";
-"Hechos por hoy · racha %%d" = "Done for today · streak %%d";
+"Hechos por hoy · racha %d" = "Done for today · streak %d";
 "Hiciste %lld puntos" = "You scored %1$lld points";
 "Hiciste %@ puntos" = "You scored %1$@ points";
 "Hielo" = "Ice";
@@ -285,7 +285,7 @@
 "LOGRO DESBLOQUEADO" = "ACHIEVEMENT UNLOCKED";
 "La app ahora también está en portugués." = "The app is now also in Portuguese.";
 "La campanada 12 regala la skin Nochevieja" = "Chime 12 gives you the New Year's Eve skin";
-"La ficha más alta · %%d jugadas" = "Highest tile · %%d moves";
+"La ficha más alta · %d jugadas" = "Highest tile · %d moves";
 "La ficha que termina en un portal sale por el otro" = "A tile that lands on a portal comes out the other one";
 "La noche de los faroles" = "The night of the lanterns";
 "La primera semilla" = "The first seed";
@@ -328,7 +328,7 @@
 "Mercado Nocturno" = "Night Market";
 "Mercado de Brujas" = "Witches' Market";
 "Meta" = "Goal";
-"Meta %%d" = "Goal %%d";
+"Meta %d" = "Goal %d";
 "Mi avatar" = "My avatar";
 "Mi nivel" = "My level";
 "Mi propio sticker" = "My own sticker";
@@ -434,9 +434,9 @@
 "Primeras flores" = "First flowers";
 "Prueba otra vez. Si sigue igual, abre Ajustes → Diagnóstico y mándame lo que dice." = "Try again. If it keeps failing, open Settings → Diagnostics and send me what it says.";
 "Prueba otro orden: cada jugada cuenta." = "Try a different order: every move counts.";
-"Puntos %%d · sin prisa" = "Points %%d · no rush";
-"Puntos: %%d" = "Points: %%d";
-"Puntos: %%d · récord %%d" = "Score: %%d · best %%d";
+"Puntos %d · sin prisa" = "Points %d · no rush";
+"Puntos: %d" = "Points: %d";
+"Puntos: %d · récord %d" = "Score: %d · best %d";
 "Quedan %lld días · Nivel %lld de 30" = "%1$lld days left · Level %2$lld of 30";
 "Quedan %lld días · Nivel %@ de 30" = "%1$lld days left · Level %2$@ of 30";
 "Quedan %@ días · Nivel %lld de 30" = "%1$@ days left · Level %2$lld of 30";
@@ -451,8 +451,8 @@
 "RECUPERAR · %@ GEMAS" = "RECOVER · %1$@ GEMS";
 "RESTAURAR" = "RESTORE";
 "RETO DIARIO" = "DAILY CHALLENGE";
-"Racha: %%d" = "Streak: %%d";
-"Recupera %%d guardianes" = "Bring back %%d guardians";
+"Racha: %d" = "Streak: %d";
+"Recupera %d guardianes" = "Bring back %d guardians";
 "Recuperar el día %lld" = "Recover day %1$lld";
 "Recuperar el día %@" = "Recover day %1$@";
 "Regalo" = "Gift";
@@ -469,7 +469,7 @@
 "Rombo" = "Diamond";
 "Ruleta" = "Wheel";
 "Ruleta diaria" = "Daily wheel";
-"Récord: %%d · formar 32 o más da segundos" = "Best: %%d · making 32 or more gives seconds";
+"Récord: %d · formar 32 o más da segundos" = "Best: %d · making 32 or more gives seconds";
 "Récords" = "Records";
 "Río" = "River";
 "SEGUIR JUGANDO GRATIS" = "KEEP PLAYING FOR FREE";
@@ -514,7 +514,7 @@
 "Solo las que me faltan" = "Only the ones I'm missing";
 "Studio" = "Studio";
 "Studio · diseña tu skin" = "Studio · design your skin";
-"Superado · récord %%d" = "Cleared · best %%d";
+"Superado · récord %d" = "Cleared · best %d";
 "SÍ, AVÍSAME" = "YES, NOTIFY ME";
 "TU PROGRESO" = "YOUR PROGRESS";
 "TU RETO" = "YOUR CHALLENGE";
@@ -522,7 +522,7 @@
 "TUTORIAL" = "TUTORIAL";
 "TUYO" = "YOURS";
 "Tableros con forma" = "Shaped boards";
-"Tableros superados: %%d" = "Boards cleared: %%d";
+"Tableros superados: %d" = "Boards cleared: %d";
 "Tamaño" = "Size";
 "Te echamos de menos. Aquí tienes un regalo por volver:" = "We missed you. Here's a gift for coming back:";
 "Te faltan %lld puntos para pasar a %lld" = "%1$lld points to pass %2$lld";
@@ -534,7 +534,7 @@
 "Tengo un código" = "I have a code";
 "Tienda" = "Shop";
 "Tienen que valer lo mismo" = "They must have the same value";
-"Tienes %%d premios esperando" = "%%d prizes waiting for you";
+"Tienes %d premios esperando" = "%d prizes waiting for you";
 "Tienes %lld de esencia. Las repetidas se reciclan en esencia." = "You have %1$lld essence. Duplicates recycle into essence.";
 "Tienes %@ de esencia. Las repetidas se reciclan en esencia." = "You have %1$@ essence. Duplicates recycle into essence.";
 "Tienes un solo movimiento. Solo una dirección lo consigue." = "You only get one move. Only one direction does it.";
@@ -549,7 +549,7 @@
 "Todos los logros y todos los hitos · +%@ monedas y +%lld gemas" = "All achievements and all milestones · +%1$@ coins and +%2$lld gems";
 "Todos los logros y todos los hitos · +%@ monedas y +%@ gemas" = "All achievements and all milestones · +%1$@ coins and +%2$@ gems";
 "Toma, tu semilla. La cuidé... casi siempre." = "Here, your seed. I took care of it... most of the time.";
-"Tres para todos, un intento cada uno · racha %%d" = "Three for everyone, one try each · streak %%d";
+"Tres para todos, un intento cada uno · racha %d" = "Three for everyone, one try each · streak %d";
 "Trofeos" = "Trophies";
 "Tu jardín" = "Your garden";
 "Tu mejor: %lld movimientos" = "Your best: %1$lld moves";
@@ -558,7 +558,8 @@
 "Tu nombre, avatar, nivel, prestigio y estrellas de hoy" = "Your name, avatar, level, prestige and today's stars";
 "Tu primer cofre de hoy trae una carta extra de esta serie" = "Your first chest today brings an extra card from this series";
 "Tu progreso vive solo en este iPhone. Guarda una copia (en Notas, WhatsApp, correo…) y pégala si reinstalas la app." = "Your progress lives only on this iPhone. Save a copy (in Notes, WhatsApp, email…) and paste it if you reinstall the app.";
-"Tu regalo: %%d monedas, %%d gemas y un cofre épico" = "Your gift: %%d coins, %%d gems and an epic chest";
+"Tu regalo y las 12 campanadas te esperan en ParDos." = "Your gift and the 12 chimes are waiting in ParDos.";
+"Tu regalo: %d monedas, %d gemas y un cofre épico" = "Your gift: %d coins, %d gems and an epic chest";
 "Tu tarjeta" = "Your card";
 "Tumbas de Momias" = "Mummy Tombs";
 "Tus cofres" = "Your chests";
@@ -588,7 +589,7 @@
 "Ver un anuncio · quedan %lld hoy" = "Watch an ad · %1$lld left today";
 "Ver un anuncio · quedan %@ hoy" = "Watch an ad · %1$@ left today";
 "Versión de prueba para iPhone · la misma lógica y reglas que en Android" = "iPhone test version · same logic and rules as Android";
-"Vida %%d/%%d · %%@ en %%d jugadas" = "Health %%d/%%d · %%@ in %%d moves";
+"Vida %d/%d · %@ en %d jugadas" = "Health %d/%d · %@ in %d moves";
 "Voces en el agua" = "Voices in the water";
 "Volver" = "Back";
 "Volver al mapa" = "Back to the map";
@@ -652,7 +653,7 @@
 "encadena una ficha" = "chains a tile";
 "lanza una roca" = "throws a rock";
 "metas más largas" = "longer goals";
-"nv %%d" = "lv %%d";
+"nv %d" = "lv %d";
 "para subir a %lld" = "to reach %1$lld";
 "para subir a %@" = "to reach %1$@";
 "piezas épicas y legendarias" = "epic and legendary pieces";
@@ -692,6 +693,7 @@
 "¡Día de cofre! Sigue la racha para mejores premios." = "Chest day! Keep the streak going for better prizes.";
 "¡Día perfecto!" = "Perfect day!";
 "¡Exacto!" = "Exactly!";
+"¡Feliz %d!" = "Happy %d!";
 "¡GENIAL!" = "GREAT!";
 "¡GRACIAS!" = "THANK YOU!";
 "¡Mira lo que salió!" = "Look what came out!";
@@ -704,7 +706,7 @@
 "¡SIGO!" = "I'M IN!";
 "¡Se acabó el tiempo!" = "Time's up!";
 "¡Skin desbloqueada!" = "Skin unlocked!";
-"¡Tablero %%d superado!" = "Board %%d cleared!";
+"¡Tablero %d superado!" = "Board %d cleared!";
 "¡Tu racha se apagó!" = "Your streak went out!";
 "¡Ya la tienes! Equípala en la tienda." = "You have it! Equip it in the shop.";
 "¡%lld días de racha!" = "%1$lld-day streak!";

@@ -44,5 +44,25 @@ final class Notifier {
             let request = UNNotificationRequest(identifier: reminder.key, content: content, trigger: trigger)
             center.add(request, withCompletionHandler: nil)
         }
+        scheduleNewYear()
+    }
+
+    /// Un solo aviso al dar las doce del 31 de diciembre (hora del teléfono). Fuera de esos días no programa nada.
+    private func scheduleNewYear() {
+        let now = Calendar(identifier: .gregorian).dateComponents([.year, .month, .day], from: Date())
+        guard now.month == 12, (now.day ?? 0) >= 20, let year = now.year else { return }
+        let content = UNMutableNotificationContent()
+        content.title = String(format: loc("¡Feliz %d!"), year + 1)
+        content.body = loc("Tu regalo y las 12 campanadas te esperan en ParDos.")
+        content.sound = UNNotificationSound.default
+        var midnight = DateComponents()
+        midnight.calendar = Calendar(identifier: .gregorian)
+        midnight.year = year + 1
+        midnight.month = 1
+        midnight.day = 1
+        midnight.hour = 0
+        midnight.minute = 0
+        let trigger = UNCalendarNotificationTrigger(dateMatching: midnight, repeats: false)
+        center.add(UNNotificationRequest(identifier: "newyear", content: content, trigger: trigger), withCompletionHandler: nil)
     }
 }
