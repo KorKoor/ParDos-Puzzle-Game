@@ -67,6 +67,13 @@ targets:
         ENABLE_BITCODE: "NO"
         # El runtime de Kotlin/Native (framework estático) necesita la librería de C++
         OTHER_LDFLAGS: ["$(inherited)", "-lc++", "-ObjC"]
+    postBuildScripts:
+      # AdMob 10 es estático: Xcode deja en la app una carpeta GoogleMobileAds.framework sin Info.plist y Xcode 27 la rechaza
+      - name: Quitar el framework vacío de AdMob
+        basedOnDependencyAnalysis: false
+        script: |
+          F="${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/GoogleMobileAds.framework"
+          if [ -d "$F" ] && [ ! -f "$F/Info.plist" ]; then rm -rf "$F"; fi
     dependencies:
       - framework: ../shared/build/XCFrameworks/release/Shared.xcframework
         embed: false
