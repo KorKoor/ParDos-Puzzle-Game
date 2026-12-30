@@ -89,11 +89,15 @@ class MetaSession {
     fun avatarCatalog(): String = MetaCatalogs.avatars()
     fun bannerCatalog(): String = MetaCatalogs.banners()
     private var english = false
+    private var portuguese = false
 
     /** Idioma de los nombres que vienen de la lógica compartida ("en" = inglés; cualquier otro, español). */
-    fun setLanguage(code: String) { english = code.lowercase().startsWith("en") }
+    fun setLanguage(code: String) {
+        english = code.lowercase().startsWith("en")
+        portuguese = code.lowercase().startsWith("pt")
+    }
 
-    fun albumCatalog(): String = MetaCatalogs.album(english)
+    fun albumCatalog(): String = MetaCatalogs.album(english, portuguese)
     fun economyInfo(): String = MetaCatalogs.economy()
     fun seasonTiers(): String = MetaCatalogs.seasonTiers(ret.seasonId)
 
